@@ -409,7 +409,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const PRINT_SIZES = ['4×6', '5×7', '8×10', '11×14', '16×20', '20×30'];
+  // Prices for these live in content/data/print-sizes.json, one per size.
+  const PRINT_SIZES = ['8×12', '12×18', '16×24'];
 
   let allPhotos = [];
   let printsMap = {};   // filename → { digitalPrice, physicalPrice, sizes }
@@ -444,7 +445,9 @@
         printsMap[p.filename] = {
           digitalPrice:  p.digitalPrice  ?? p.price ?? 0,
           physicalPrice: p.physicalPrice ?? p.price ?? 0,
-          sizes: p.sizes || []
+          sizes: p.sizes || [],
+          portfolioId: p.portfolioId || null,
+          portfolioName: p.portfolioName || null
         };
       }
 
@@ -548,15 +551,6 @@
                          oninput="updateDigitalPrice('${photo.filename}', this.value)" />
                 </div>
               </div>
-              <div class="price-row" style="margin-top:6px">
-                <label>Physical</label>
-                <div class="price-input-wrap">
-                  <span class="price-symbol">$</span>
-                  <input type="number" class="price-input" value="${printData.physicalPrice || ''}"
-                         placeholder="120" min="0" step="1"
-                         oninput="updatePhysicalPrice('${photo.filename}', this.value)" />
-                </div>
-              </div>
               <div class="sizes-row">
                 <div class="sizes-label">Available sizes</div>
                 <div class="sizes-checkboxes">${sizesHtml}</div>
@@ -604,13 +598,6 @@
     }
   }
 
-  function updatePhysicalPrice(filename, value) {
-    if (printsMap[filename]) {
-      printsMap[filename].physicalPrice = parseFloat(value) || 0;
-      markDirty();
-    }
-  }
-
   function toggleSize(filename, size, el) {
     if (!printsMap[filename]) return;
     const sizes = printsMap[filename].sizes;
@@ -637,8 +624,9 @@
         filename: p.filename,
         title: p.title || p.filename,
         alt: p.alt || p.title || p.filename,
-        portfolioId: p.portfolioId || null,
-        portfolioName: p.portfolioName || null,
+        // A print can sell from a series that has no gallery yet, so keep its saved one
+        portfolioId: p.portfolioId || printsMap[p.filename].portfolioId || null,
+        portfolioName: p.portfolioName || printsMap[p.filename].portfolioName || null,
         digitalPrice:  printsMap[p.filename].digitalPrice  || 0,
         physicalPrice: printsMap[p.filename].physicalPrice || 0,
         sizes: printsMap[p.filename].sizes || []

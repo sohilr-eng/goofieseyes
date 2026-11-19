@@ -1,17 +1,73 @@
 {
   "prints": [
     {
-      "filename": "img-2704.webp",
-      "title": "IMG_2704",
-      "alt": "IMG_2704",
-      "portfolioId": "tobago-1775076165587",
-      "portfolioName": "Tobago",
-      "digitalPrice": 20,
+      "filename": "dsc02835.webp",
+      "title": "DSC02835",
+      "alt": "Green Cape Breton highlands falling to a curved beach under a dark storm cloud",
+      "portfolioId": null,
+      "portfolioName": "Nova Scotia",
+      "digitalPrice": 25,
       "physicalPrice": 65,
       "sizes": [
-        "8×10",
-        "11×14",
-        "16×20"
+        "8×12",
+        "12×18",
+        "16×24"
+      ]
+    },
+    {
+      "filename": "dsc02894.webp",
+      "title": "DSC02894",
+      "alt": "Sunlight catching an autumn hillside above a dark line of spruce",
+      "portfolioId": null,
+      "portfolioName": "Nova Scotia",
+      "digitalPrice": 25,
+      "physicalPrice": 65,
+      "sizes": [
+        "8×12",
+        "12×18",
+        "16×24"
+      ]
+    },
+    {
+      "filename": "dsc02877.webp",
+      "title": "DSC02877",
+      "alt": "A pale horse and a bay horse grazing below a shadowed hill",
+      "portfolioId": null,
+      "portfolioName": "Nova Scotia",
+      "digitalPrice": 25,
+      "physicalPrice": 65,
+      "sizes": [
+        "8×12",
+        "12×18",
+        "16×24"
+      ]
+    },
+    {
+      "filename": "dsc03045.webp",
+      "title": "DSC03045",
+      "alt": "Red rose hips on dark stems against deep green foliage",
+      "portfolioId": null,
+      "portfolioName": "Nova Scotia",
+      "digitalPrice": 25,
+      "physicalPrice": 65,
+      "sizes": [
+        "8×12",
+        "12×18",
+        "16×24"
+      ]
+    },
+    {
+      "filename": "img-7521.webp",
+      "title": "IMG_7521",
+      "alt": "A tiger resting on stone steps, looking away into the dark",
+      "portfolioId": "tiger-1787361589592",
+      "portfolioName": "Tiger",
+      "digitalPrice": 25,
+      "physicalPrice": 65,
+      "sizes": [
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     },
     {
@@ -23,9 +79,9 @@
       "digitalPrice": 25,
       "physicalPrice": 85,
       "sizes": [
-        "8×10",
-        "11×14",
-        "16×20"
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     },
     {
@@ -37,9 +93,9 @@
       "digitalPrice": 25,
       "physicalPrice": 85,
       "sizes": [
-        "8×10",
-        "11×14",
-        "16×20"
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     },
     {
@@ -51,9 +107,9 @@
       "digitalPrice": 25,
       "physicalPrice": 85,
       "sizes": [
-        "8×10",
-        "11×14",
-        "16×20"
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     },
     {
@@ -65,9 +121,9 @@
       "digitalPrice": 25,
       "physicalPrice": 80,
       "sizes": [
-        "8×10",
-        "11×14",
-        "16×20"
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     },
     {
@@ -79,9 +135,9 @@
       "digitalPrice": 25,
       "physicalPrice": 75,
       "sizes": [
-        "8×10",
-        "11×14",
-        "16×20"
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     },
     {
@@ -93,9 +149,9 @@
       "digitalPrice": 25,
       "physicalPrice": 75,
       "sizes": [
-        "8×10",
-        "16×20",
-        "11×14"
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     },
     {
@@ -107,9 +163,9 @@
       "digitalPrice": 25,
       "physicalPrice": 65,
       "sizes": [
-        "8×10",
-        "11×14",
-        "16×20"
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     },
     {
@@ -121,9 +177,9 @@
       "digitalPrice": 25,
       "physicalPrice": 65,
       "sizes": [
-        "8×10",
-        "16×20",
-        "11×14"
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     },
     {
@@ -135,9 +191,9 @@
       "digitalPrice": 25,
       "physicalPrice": 65,
       "sizes": [
-        "8×10",
-        "16×20",
-        "11×14"
+        "8×12",
+        "12×18",
+        "16×24"
       ]
     }
   ]
