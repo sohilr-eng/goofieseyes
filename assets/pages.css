@@ -654,6 +654,37 @@
   line-height: 1.55;
 }
 
+/* ---------- content audit ---------- */
+.gf-audit-points p {
+  margin: 0 0 1rem;
+  line-height: 1.55;
+}
+
+.gf-audit-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.gf-audit-done h2 {
+  font-family: var(--gf-serif);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1;
+  margin: 0.6rem 0 1rem;
+}
+
+.gf-audit-done:focus {
+  outline: none;
+}
+
+[id="audit-fields"][hidden],
+.gf-audit-done[hidden] {
+  display: none;
+}
+
 .gf-error {
   color: var(--gf-coral);
   font-family: var(--gf-mono);

@@ -9,7 +9,8 @@
   "rewrites": [
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/shop", "destination": "/prints.html" },
-    { "source": "/looks", "destination": "/looks.html" }
+    { "source": "/looks", "destination": "/looks.html" },
+    { "source": "/audit", "destination": "/audit.html" }
   ],
   "headers": [
     {
