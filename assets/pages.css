@@ -235,6 +235,22 @@
   transform: scale(1.04);
 }
 
+/* The free-looks icon has a transparent background: centre it whole. */
+.gf-look-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12%;
+}
+
+.gf-print-img .gf-look-icon img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: contain;
+}
+
 .gf-print-body {
   padding-top: 0.9rem;
   border-top: 1px solid var(--gf-line);
@@ -325,7 +341,220 @@
   margin-top: 0;
 }
 
+/* ---------- looks ---------- */
+.gf-look {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 3.5rem);
+  grid-template-columns: 1fr;
+  padding: clamp(2rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--gf-line);
+  scroll-margin-top: var(--gf-nav-h);
+}
+
+.gf-look:first-child {
+  padding-top: 0;
+}
+
+@media (min-width: 900px) {
+  .gf-look {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+  }
+}
+
+.gf-look-media {
+  min-width: 0;
+}
+
+.gf-look-body h2 {
+  font-family: var(--gf-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  margin: 0.6rem 0 1rem;
+}
+
+.gf-look-spec {
+  margin: 1.6rem 0 2rem;
+}
+
+.gf-look-spec div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--gf-line);
+  font-family: var(--gf-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gf-look-spec dt {
+  color: var(--gf-ink-soft);
+}
+
+.gf-look-spec dd {
+  margin: 0;
+  text-align: right;
+}
+
+.gf-look-figure {
+  margin: 0;
+}
+
+.gf-look-clip {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.gf-look-clip--hero {
+  margin-top: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--gf-paper-2);
+}
+
+.gf-look-figure figcaption {
+  margin-top: 0.6rem;
+}
+
+.gf-look-still {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1f1d1b;
+}
+
+.gf-look-notes {
+  display: grid;
+  gap: 1rem clamp(2rem, 5vw, 4rem);
+  grid-template-columns: 1fr;
+  margin-top: clamp(2rem, 5vw, 4rem);
+  line-height: 1.55;
+}
+
+@media (min-width: 900px) {
+  .gf-look-notes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.gf-look-notes .gf-section-label {
+  margin-top: 0;
+}
+
+/* Stands in on the shop card until a look has a real frame. */
+.gf-look-slate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-family: var(--gf-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gf-ink-soft);
+}
+
+/* The before sits on top of the after and is clipped to --gf-split. The range
+ * input covers the frame invisibly, which gives dragging, touch and keyboard
+ * use without any pointer code. */
+.gf-compare {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--gf-paper-2);
+}
+
+.gf-compare--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--gf-line);
+  font-family: var(--gf-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gf-ink-soft);
+}
+
+.gf-compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gf-compare-top {
+  clip-path: inset(0 calc(100% - var(--gf-split)) 0 0);
+}
+
+.gf-compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--gf-split);
+  width: 1px;
+  background: var(--gf-paper);
+  pointer-events: none;
+}
+
+.gf-compare-tag {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--gf-ink);
+  color: var(--gf-paper);
+  font-family: var(--gf-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.gf-compare-tag--after {
+  left: auto;
+  right: 0.7rem;
+}
+
+.gf-compare input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.gf-compare input[type="range"]:focus-visible {
+  opacity: 0.35;
+}
+
 /* ---------- checkout ---------- */
+.gf-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.gf-check[hidden] {
+  display: none;
+}
+
+.gf-check input {
+  margin-top: 0.2rem;
+  flex: none;
+}
+
 .gf-checkout {
   display: grid;
   gap: clamp(2rem, 5vw, 4rem);
@@ -369,6 +598,11 @@
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.gf-summary img[hidden],
+.gf-summary-row[hidden] {
+  display: none;
 }
 
 .gf-summary-row:last-child {

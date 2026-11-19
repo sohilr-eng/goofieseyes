@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Prints | GoofiesEyes</title>
-  <meta name="description" content="Gallery-quality archival fine art prints and full-resolution digital files by GoofiesEyes. Limited edition landscape, wildlife and portrait photography." />
+  <title>Shop | GoofiesEyes</title>
+  <meta name="description" content="Gallery-quality archival fine art prints, full-resolution digital files and free colour looks by GoofiesEyes. Limited edition landscape, wildlife and portrait photography." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://goofieseyes.live/prints.html" />
 
-  <meta property="og:title" content="Prints | GoofiesEyes" />
+  <meta property="og:title" content="Shop | GoofiesEyes" />
   <meta property="og:description" content="Gallery-quality archival fine art prints and full-resolution digital files." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://goofieseyes.live/prints.html" />
@@ -40,7 +40,7 @@
     <div class="gf-nav-links gf-meta">
       <a href="portfolios.html">The crate</a>
       <a href="professional.html">Portfolio</a>
-      <a href="prints.html" aria-current="page">Prints</a>
+      <a href="prints.html" aria-current="page">Shop</a>
       <a href="journal.html">Journal</a>
       <a href="index.html#liner-notes">Liner notes</a>
       <a href="index.html#pressing">Contact</a>
@@ -54,7 +54,7 @@
     <a href="index.html">Home</a>
     <a href="portfolios.html">The crate</a>
     <a href="professional.html">Portfolio</a>
-    <a href="prints.html">Prints</a>
+    <a href="prints.html">Shop</a>
     <a href="journal.html">Journal</a>
     <a href="index.html#liner-notes">Liner notes</a>
     <a href="index.html#pressing">Contact</a>
@@ -65,7 +65,7 @@
       <div class="gf-page-head">
         <div>
           <p class="gf-meta">Pressed to order</p>
-          <h1>Prints</h1>
+          <h1>Shop</h1>
         </div>
         <p class="gf-lede" style="max-width: 34ch">
           Archival prints, signed and numbered. Full-resolution files delivered
@@ -81,6 +81,11 @@
       <p class="gf-state" id="prints-empty" hidden>
         No prints available yet.
       </p>
+
+      <div id="looks-section" hidden>
+        <p class="gf-section-label">Looks</p>
+        <div class="gf-shop-grid" id="looks-grid"></div>
+      </div>
     </div>
   </section>
 
@@ -146,17 +151,25 @@
       '</a>';
   }
 
+  /* The lowest price among the sizes this photograph is offered in. */
+  function fromPrice(print, sizePrices) {
+    var prices = sizePrices
+      .filter(function (s) { return (print.sizes || []).indexOf(s.size) !== -1; })
+      .map(function (s) { return s.price; });
+    return prices.length ? Math.min.apply(null, prices) : null;
+  }
+
   /* One card per photograph, carrying both ways to buy it. The page used to
      run the whole catalogue twice — once under "Fine art prints" and again
      under "Digital files" — so ten photographs read as twenty products. */
-  function card(print) {
+  function card(print, sizePrices) {
     var name = naming(print);
-    var sizes = print.sizes && print.sizes.length;
-    var physical = print.physicalPrice != null ? print.physicalPrice : (print.price || 0);
+    var from = fromPrice(print, sizePrices);
+    var sizes = from != null;
     var digital = print.digitalPrice != null ? print.digitalPrice : (print.price || 0);
 
     var opts = '';
-    if (sizes) opts += option(print, 'physical', 'Fine art print', 'From $' + physical);
+    if (sizes) opts += option(print, 'physical', 'Fine art print', 'From $' + from);
     opts += option(print, 'digital', 'Digital file', '$' + digital);
 
     return '' +
@@ -173,21 +186,72 @@
       '</div></article>';
   }
 
-  function boot() {
-    fetch('/content/data/prints.json')
+  /* The shop only points at the looks. Everything an editor needs to decide,
+     and the before and afters, live on looks.html. */
+  function lookCard(look) {
+    // A real graded frame when there is one; otherwise the free-looks icon
+    // (Paper version, PNG as the fallback), shown no wider than 600px.
+    var frame = look.after || look.poster;
+    var media = frame
+      ? '<img src="' + esc(frame) + '" alt="' + esc(look.title) +
+        ' applied to a frame" loading="lazy" decoding="async">'
+      : '<picture class="gf-look-icon">' +
+        '<source srcset="/assets/shop/free-lut-icon-paper.webp" type="image/webp">' +
+        '<img src="/assets/shop/free-lut-icon-paper.png" width="600" height="600" ' +
+        'alt="Free goofieseyes LUT and PowerGrade: the lens shining into a glass LUT cube." ' +
+        'loading="lazy" decoding="async"></picture>';
+
+    return '' +
+      '<article class="gf-print">' +
+      '<a class="gf-print-link" href="looks.html#' + esc(look.id) + '">' +
+      '<div class="gf-print-img">' + media + '</div></a>' +
+      '<div class="gf-print-body">' +
+      '<h3>' + esc(look.title) + '</h3>' +
+      '<p class="gf-print-price">' + esc(look.kind) + '</p>' +
+      '<div class="gf-print-buys">' +
+      '<a class="gf-print-opt" href="looks.html#' + esc(look.id) + '">' +
+      '<span>' + (look.kind === 'LUT' ? 'See the look' : 'See the setup') + '</span>' +
+      '<span class="gf-print-opt-price">Free' + ARROW + '</span>' +
+      '</a></div></div></article>';
+  }
+
+  function bootLooks() {
+    fetch('/content/data/looks.json')
       .then(function (res) {
-        if (!res.ok) throw new Error('prints.json ' + res.status);
+        if (!res.ok) throw new Error('looks.json ' + res.status);
         return res.json();
       })
       .then(function (data) {
-        var prints = data.prints || [];
+        var looks = data.looks || [];
+        if (!looks.length) return;
+        document.getElementById('looks-grid').innerHTML = looks.map(lookCard).join('');
+        document.getElementById('looks-section').hidden = false;
+      })
+      .catch(function (err) { console.error(err); });
+  }
+
+  function boot() {
+    bootLooks();
+    Promise.all([
+      fetch('/content/data/prints.json'),
+      fetch('/content/data/print-sizes.json')
+    ])
+      .then(function (responses) {
+        responses.forEach(function (res) {
+          if (!res.ok) throw new Error(res.url + ' ' + res.status);
+        });
+        return Promise.all(responses.map(function (res) { return res.json(); }));
+      })
+      .then(function (loaded) {
+        var prints = loaded[0].prints || [];
+        var sizePrices = loaded[1].sizes || [];
         if (!prints.length) {
           document.getElementById('prints-section').hidden = true;
           document.getElementById('prints-empty').hidden = false;
           return;
         }
         document.getElementById('prints-grid').innerHTML =
-          prints.map(card).join('');
+          prints.map(function (print) { return card(print, sizePrices); }).join('');
       })
       .catch(function (err) {
         document.getElementById('prints-section').hidden = true;

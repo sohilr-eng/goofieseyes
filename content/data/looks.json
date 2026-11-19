@@ -1,0 +1,46 @@
+{
+  "looks": [
+    {
+      "id": "goofies-new-eyes",
+      "title": "GoofiesNewEyes",
+      "kind": "LUT",
+      "file": "GoofiesNewEyes.zip",
+      "format": ".cube, 33 point",
+      "works": "Any app that reads .cube LUTs",
+      "input": null,
+      "cameras": null,
+      "summary": "One LUT, built in DaVinci Resolve for my own footage.",
+      "before": null,
+      "after": null,
+      "clip": "/assets/looks/goofies-new-eyes-pages.mp4",
+      "poster": "/assets/looks/goofies-new-eyes-pages.webp",
+      "clipCaption": "Graded with GoofiesNewEyes",
+      "slate": null,
+      "image": null,
+      "imageAlt": null,
+      "imageCaption": null,
+      "nodes": null
+    },
+    {
+      "id": "goofies-method",
+      "title": "GoofiesMethod",
+      "kind": "PowerGrade",
+      "file": "GoofiesMethod.zip",
+      "format": ".drx + .dpx",
+      "works": "DaVinci Resolve",
+      "input": null,
+      "cameras": null,
+      "summary": "Not a colour look: the node tree I start every grade from. Every node is empty and labelled, so you can apply it to a clip and start grading straight away.",
+      "before": null,
+      "after": null,
+      "clip": null,
+      "poster": null,
+      "clipCaption": null,
+      "slate": null,
+      "image": "/assets/looks/goofies-method-nodes.webp",
+      "imageAlt": "The GoofiesMethod node tree in DaVinci Resolve: 23 labelled nodes from CST in to CST out.",
+      "imageCaption": "CST in · exposure · white balance · contrast · four masks · skin · colour and log wheels · HSV and HSL · hue and luma curves · halation · grain · glow · CST out",
+      "nodes": "23, every one labelled"
+    }
+  ]
+}

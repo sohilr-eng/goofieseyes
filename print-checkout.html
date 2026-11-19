@@ -26,7 +26,7 @@
     <div class="gf-nav-links gf-meta">
       <a href="portfolios.html">The crate</a>
       <a href="professional.html">Portfolio</a>
-      <a href="prints.html">Prints</a>
+      <a href="prints.html">Shop</a>
       <a href="journal.html">Journal</a>
       <a href="index.html#pressing">Contact</a>
     </div>
@@ -39,18 +39,18 @@
     <a href="index.html">Home</a>
     <a href="portfolios.html">The crate</a>
     <a href="professional.html">Portfolio</a>
-    <a href="prints.html">Prints</a>
+    <a href="prints.html">Shop</a>
     <a href="journal.html">Journal</a>
     <a href="index.html#pressing">Contact</a>
   </div>
 
   <section class="gf-page gf-page--alt">
     <div class="gf-page-inner">
-      <a class="gf-back" href="prints.html">
+      <a class="gf-back" id="back-link" href="prints.html">
         <svg aria-hidden="true" viewBox="0 0 24 12" width="20" height="10" fill="none">
           <path d="M24 6H2M7 1L2 6l5 5" stroke="currentColor" stroke-width="1"/>
         </svg>
-        Back to prints
+        <span id="back-label">Back to shop</span>
       </a>
 
       <div class="gf-checkout">
@@ -86,10 +86,12 @@
           <p class="gf-slip-note" id="email-note" style="margin-top: 0.8rem">
             Your shipping address is collected securely on the next step.
           </p>
-          <div class="gf-note-box" id="digital-email-note" hidden>
-            Your full-resolution file is delivered to this address immediately
-            after payment.
-          </div>
+          <div class="gf-note-box" id="digital-email-note" hidden></div>
+
+          <label class="gf-check" id="opt-in-row" hidden>
+            <input id="opt-in" type="checkbox">
+            <span>Email me when there's a new look. Optional, and easy to stop.</span>
+          </label>
 
           <p class="gf-error" id="checkout-error" hidden role="alert"></p>
         </div>
@@ -109,7 +111,7 @@
             <span>Shipping</span><span>Next step</span>
           </div>
           <div class="gf-summary-row" id="delivery-row" hidden>
-            <span>Delivery</span><span>Email · within 24 hours</span>
+            <span>Delivery</span><span id="delivery-time">Email · within 24 hours</span>
           </div>
           <div class="gf-summary-row">
             <span>Total</span><span id="summary-total"></span>
@@ -118,7 +120,7 @@
           <button class="gf-cta-slip" id="btn-checkout" type="button" style="margin-top: 1.6rem; width: 100%; justify-content: center">
             <span id="btn-checkout-label">Proceed to payment</span>
           </button>
-          <p class="gf-slip-note" style="margin-top: 1rem; text-align: center">
+          <p class="gf-slip-note" id="secure-note" style="margin-top: 1rem; text-align: center">
             Secure checkout by Stripe
           </p>
         </aside>
@@ -144,12 +146,16 @@
   'use strict';
 
   var params = new URLSearchParams(window.location.search);
-  var productId = params.get('product');           // filename, e.g. "img-2428.webp"
-  var type = params.get('type') === 'digital' ? 'digital' : 'physical';
+  var productId = params.get('product');           // filename, or a look's id
+  var requested = params.get('type');
+  var type = requested === 'digital' || requested === 'look' ? requested : 'physical';
   var isDigital = type === 'digital';
+  var isLook = type === 'look';
 
   var product = null;
   var selectedSize = null;
+  var sizePrices = [];
+  var instant = false;
 
   function money(n) { return '$' + Number(n).toFixed(2); }
 
@@ -159,48 +165,79 @@
     el.hidden = false;
   }
 
+  function priceOfSize(size) {
+    var match = sizePrices.find(function (s) { return s.size === size; });
+    return match ? match.price : null;
+  }
+
   function applyMode() {
     document.getElementById('type-badge').textContent =
-      isDigital ? 'Digital download' : 'Fine art print';
+      isLook ? 'Free download' : isDigital ? 'Digital download' : 'Fine art print';
 
-    if (!isDigital) return;
+    if (!isDigital && !isLook) return;
 
-    document.getElementById('checkout-title').textContent = 'Get your digital file.';
+    document.getElementById('checkout-title').textContent =
+      isLook ? 'Get your free download.' : 'Get your digital file.';
     document.getElementById('details-subtitle').textContent = 'Delivery details';
     document.getElementById('size-section').hidden = true;
     document.getElementById('shipping-row').hidden = true;
     document.getElementById('delivery-row').hidden = false;
     document.getElementById('email-note').hidden = true;
     document.getElementById('digital-email-note').hidden = false;
-    document.getElementById('btn-checkout-label').textContent = 'Purchase and get file';
+    document.getElementById('btn-checkout-label').textContent =
+      isLook ? 'Get it free' : 'Purchase and get file';
+
+    if (isLook) {
+      document.getElementById('back-link').href = 'looks.html';
+      document.getElementById('back-label').textContent = 'Back to looks';
+      document.getElementById('opt-in-row').hidden = false;
+      document.getElementById('secure-note').textContent =
+        'Free, no card needed. Confirmed through Stripe.';
+    }
+  }
+
+  /* Only promise instant delivery for a file that is really in the store. */
+  function applyDelivery() {
+    document.getElementById('digital-email-note').textContent = instant
+      ? 'Your download link is emailed to this address as soon as you finish checkout.'
+      : 'Your full-resolution file is emailed to this address within 24 hours.';
+    document.getElementById('delivery-time').textContent =
+      instant ? 'Email · instant' : 'Email · within 24 hours';
   }
 
   function updateSummary() {
     if (!product) return;
-    var price = isDigital
-      ? (product.digitalPrice != null ? product.digitalPrice : (product.price || 0))
-      : (product.physicalPrice != null ? product.physicalPrice : (product.price || 0));
+    var price = isLook ? 0
+      : isDigital ? (product.digitalPrice != null ? product.digitalPrice : (product.price || 0))
+      : (priceOfSize(selectedSize) || 0);
 
-    document.getElementById('summary-meta').textContent = isDigital
-      ? 'Full resolution'
+    document.getElementById('summary-meta').textContent = isLook
+      ? product.format
+      : isDigital ? 'Full resolution'
       : 'Limited edition' + (selectedSize ? ' · ' + selectedSize : '');
-    document.getElementById('summary-price-inline').textContent = money(price);
-    document.getElementById('summary-total').textContent = money(price);
+    document.getElementById('summary-price-inline').textContent = isLook ? 'Free' : money(price);
+    document.getElementById('summary-total').textContent = isLook ? 'Free' : money(price);
   }
 
   function buildSizes() {
-    if (isDigital) return;
+    if (isDigital || isLook) return;
     var wrap = document.getElementById('size-selector');
+    var sizes = (product.sizes || []).filter(function (size) {
+      return priceOfSize(size) != null;
+    });
 
-    if (!product.sizes || !product.sizes.length) {
+    if (!sizes.length) {
       document.getElementById('size-section').hidden = true;
+      fail('This print is not available right now.');
+      document.getElementById('btn-checkout').disabled = true;
       return;
     }
 
-    selectedSize = product.sizes[0];
-    wrap.innerHTML = product.sizes.map(function (size, i) {
+    selectedSize = sizes[0];
+    wrap.innerHTML = sizes.map(function (size, i) {
       return '<button class="gf-size" type="button" data-size="' + window.gf.escape(size) + '"' +
-        ' aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + window.gf.escape(size) + '</button>';
+        ' aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + window.gf.escape(size) +
+        ' · ' + money(priceOfSize(size)) + '</button>';
     }).join('');
 
     wrap.addEventListener('click', function (e) {
@@ -214,17 +251,56 @@
     });
   }
 
-  function init() {
-    if (!productId) { window.location.href = 'prints.html'; return; }
+  function getJson(name) {
+    return fetch('/content/data/' + name).then(function (res) {
+      if (!res.ok) throw new Error(name + ' ' + res.status);
+      return res.json();
+    });
+  }
 
-    fetch('/content/data/prints.json')
-      .then(function (res) {
-        if (!res.ok) throw new Error('prints.json ' + res.status);
-        return res.json();
-      })
+  function initLook() {
+    getJson('looks.json')
       .then(function (data) {
+        product = (data.looks || []).find(function (l) { return l.id === productId; });
+        if (!product) { window.location.href = 'looks.html'; return; }
+
+        var img = document.getElementById('summary-img');
+        if (product.after) {
+          img.src = product.after;
+          img.alt = product.title + ' applied to a frame';
+        } else {
+          img.hidden = true;
+        }
+        document.getElementById('summary-name').textContent =
+          product.title + ' · ' + product.kind;
+
+        instant = true;
+        applyDelivery();
+        updateSummary();
+      })
+      .catch(function (err) {
+        fail('Could not load this download. Go back and try again.');
+        console.error(err);
+      });
+  }
+
+  function init() {
+    if (!productId) { window.location.href = isLook ? 'looks.html' : 'prints.html'; return; }
+    if (isLook) { initLook(); return; }
+
+    Promise.all([
+      getJson('prints.json'),
+      getJson('print-sizes.json'),
+      getJson('deliverables.json').catch(function () { return {}; })
+    ])
+      .then(function (loaded) {
+        var data = loaded[0];
+        sizePrices = loaded[1].sizes || [];
         product = (data.prints || []).find(function (p) { return p.filename === productId; });
         if (!product) { window.location.href = 'prints.html'; return; }
+
+        instant = Boolean((loaded[2].prints || {})[productId]);
+        applyDelivery();
 
         /* Named the same way the shop names it — a buyer who picked
            "Macaws · Plate 3850" must not land on "IMG_3850" here. Guarded
@@ -280,9 +356,10 @@
       body: JSON.stringify({
         productId: productId,
         type: type,
-        size: isDigital ? null : selectedSize,
+        size: isDigital || isLook ? null : selectedSize,
         customerEmail: email.value.trim(),
-        shippingName: first.value.trim() + ' ' + last.value.trim()
+        shippingName: first.value.trim() + ' ' + last.value.trim(),
+        marketingOptIn: isLook && document.getElementById('opt-in').checked
       })
     })
       .then(function (res) { return res.json(); })

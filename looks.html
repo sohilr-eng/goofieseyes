@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-gf-spin="full">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free looks | GoofiesEyes</title>
+  <meta name="description" content="Free from GoofiesEyes: GoofiesNewEyes, a .cube LUT shown on real footage, and GoofiesMethod, a labelled DaVinci Resolve node tree to start your grades from." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://goofieseyes.live/looks.html" />
+
+  <meta property="og:title" content="Free looks | GoofiesEyes" />
+  <meta property="og:description" content="A free LUT and a free DaVinci Resolve PowerGrade from GoofiesEyes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://goofieseyes.live/looks.html" />
+  <meta property="og:site_name" content="GoofiesEyes" />
+  <meta property="og:image" content="https://goofieseyes.live/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A shelf of records, each one a GoofiesEyes photography collection" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://goofieseyes.live/assets/og-image.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script defer src="/assets/site.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="gf-body">
+
+<main class="gf" id="top">
+
+  <nav class="gf-nav">
+    <a class="gf-wordmark" href="index.html">goofieseyes</a>
+    <div class="gf-nav-links gf-meta">
+      <a href="portfolios.html">The crate</a>
+      <a href="professional.html">Portfolio</a>
+      <a href="prints.html" aria-current="page">Shop</a>
+      <a href="journal.html">Journal</a>
+      <a href="index.html#liner-notes">Liner notes</a>
+      <a href="index.html#pressing">Contact</a>
+    </div>
+    <button class="gf-burger" type="button" aria-expanded="false" aria-label="Toggle navigation" aria-controls="gf-mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="gf-mobile-menu" id="gf-mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="portfolios.html">The crate</a>
+    <a href="professional.html">Portfolio</a>
+    <a href="prints.html">Shop</a>
+    <a href="journal.html">Journal</a>
+    <a href="index.html#liner-notes">Liner notes</a>
+    <a href="index.html#pressing">Contact</a>
+  </div>
+
+  <section class="gf-page">
+    <div class="gf-page-inner">
+      <div class="gf-page-head">
+        <div>
+          <p class="gf-meta">Free to download</p>
+          <h1>Looks</h1>
+        </div>
+        <p class="gf-lede" style="max-width: 34ch">
+          The LUT I use on my own work, and the node tree I build every grade
+          on. Take them, use them, change them. Your download link arrives by email.
+        </p>
+      </div>
+
+      <div id="looks-list"></div>
+
+      <p class="gf-state" id="looks-empty" hidden>
+        The looks could not be loaded.
+      </p>
+
+      <div class="gf-look-notes">
+        <div>
+          <p class="gf-section-label">How to install</p>
+          <p><strong>LUT.</strong> In DaVinci Resolve, open Project Settings, then Color
+            Management, then Open LUT Folder. Copy the .cube file in and click Update Lists.
+            Other editors have their own LUT import.</p>
+          <p><strong>PowerGrade.</strong> Keep the .drx and .dpx together. In the Color page
+            Gallery, right-click a PowerGrade album, choose Import and pick the .drx. Then
+            right-click the still and choose Apply Grade.</p>
+        </div>
+        <div>
+          <p class="gf-section-label">Using them</p>
+          <p>Free for personal and client work. Credit is welcome and never required. Please
+            don't resell the files or share them as your own.</p>
+          <p>Each look lands differently on different footage, so set your exposure and white
+            balance first, then adjust to taste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="gf-foot">
+    <div class="gf-foot-mark">goofieseyes</div>
+    <div class="gf-meta" style="text-align: right">
+      <div class="gf-foot-links">
+        <a href="index.html">Home</a>
+        <a href="portfolios.html">The crate</a>
+        <a href="professional.html">Portfolio</a>
+        <a href="prints.html">Shop</a>
+        <a href="journal.html">Journal</a>
+        <a href="mailto:goofiesfotos@gmail.com">Email</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <div>Photography and motion</div>
+      <div>All frames the photographer's own</div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var esc = function (s) { return window.gf.escape(s); };
+
+  var ARROW =
+    '<svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none">' +
+    '<path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg>';
+
+  /* Before and afters are the same frame stacked; the slider clips the top one.
+     Until the images exist, a look shows a labelled empty frame. */
+  function compare(look) {
+    if (!look.before || !look.after) {
+      // A setup with no colour of its own (the PowerGrade) has nothing to compare.
+      return '<div class="gf-compare gf-compare--empty">' + esc(look.slate || 'Before and after coming') + '</div>';
+    }
+    return '' +
+      '<div class="gf-compare" style="--gf-split: 50%">' +
+      '<img src="' + esc(look.after) + '" alt="' + esc(look.title) + ' applied" loading="lazy" decoding="async">' +
+      '<img class="gf-compare-top" src="' + esc(look.before) + '" alt="The same frame before ' +
+      esc(look.title) + '" loading="lazy" decoding="async">' +
+      '<span class="gf-compare-tag">Before</span>' +
+      '<span class="gf-compare-tag gf-compare-tag--after">After</span>' +
+      '<span class="gf-compare-line" aria-hidden="true"></span>' +
+      '<input type="range" min="0" max="100" value="50" aria-label="Compare before and after">' +
+      '</div>';
+  }
+
+  /* Footage graded with the look. With no before and after yet, it takes the
+     compare frame's place and plays on a loop like a moving still. */
+  function clip(look, hero) {
+    if (!look.clip) return '';
+    var video = '<video class="gf-look-clip' + (hero ? ' gf-look-clip--hero' : '') + '" src="' + esc(look.clip) + '"' +
+      (look.poster ? ' poster="' + esc(look.poster) + '"' : '') +
+      (hero ? ' autoplay loop' : ' controls') +
+      ' muted playsinline preload="metadata" aria-label="' + esc(look.clipCaption || look.title + ' on real footage') + '"></video>';
+    return '<figure class="gf-look-figure">' + video +
+      (look.clipCaption ? '<figcaption class="gf-meta">' + esc(look.clipCaption) + '</figcaption>' : '') +
+      '</figure>';
+  }
+
+  // A still that explains the look on its own, e.g. the PowerGrade's node tree.
+  function still(look) {
+    return '<figure class="gf-look-figure">' +
+      '<img class="gf-look-still" src="' + esc(look.image) + '" alt="' + esc(look.imageAlt || look.title) +
+      '" loading="lazy" decoding="async">' +
+      (look.imageCaption ? '<figcaption class="gf-meta">' + esc(look.imageCaption) + '</figcaption>' : '') +
+      '</figure>';
+  }
+
+  function media(look) {
+    var paired = look.before && look.after;
+    if (!paired && look.image) return still(look);
+    if (!paired && look.clip) return clip(look, true);
+    return compare(look) + clip(look, false);
+  }
+
+  function spec(label, value) {
+    return '<div><dt>' + label + '</dt><dd>' + esc(value) + '</dd></div>';
+  }
+
+  function section(look) {
+    return '' +
+      '<article class="gf-look" id="' + esc(look.id) + '">' +
+      '<div class="gf-look-media">' + media(look) + '</div>' +
+      '<div class="gf-look-body">' +
+      '<p class="gf-meta">' + esc(look.kind) + '</p>' +
+      '<h2>' + esc(look.title) + '</h2>' +
+      '<p>' + esc(look.summary) + '</p>' +
+      '<dl class="gf-look-spec">' +
+      spec('Format', look.format) +
+      spec('Works in', look.works) +
+      (look.input ? spec('Made for', look.input) : '') +
+      (look.cameras ? spec('Tested on', look.cameras) : '') +
+      (look.nodes ? spec('Nodes', look.nodes) : '') +
+      '</dl>' +
+      '<a class="gf-cta-slip" href="print-checkout.html?product=' +
+      encodeURIComponent(look.id) + '&amp;type=look"><span>Get it free</span>' + ARROW + '</a>' +
+      '</div></article>';
+  }
+
+  function boot() {
+    var list = document.getElementById('looks-list');
+
+    list.addEventListener('input', function (e) {
+      if (e.target.type !== 'range') return;
+      e.target.closest('.gf-compare').style.setProperty('--gf-split', e.target.value + '%');
+    });
+
+    fetch('/content/data/looks.json')
+      .then(function (res) {
+        if (!res.ok) throw new Error('looks.json ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        list.innerHTML = (data.looks || []).map(section).join('');
+        var target = window.location.hash && document.querySelector(window.location.hash);
+        if (target) target.scrollIntoView();
+      })
+      .catch(function (err) {
+        document.getElementById('looks-empty').hidden = false;
+        console.error(err);
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+</body>
+</html>

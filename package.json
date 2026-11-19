@@ -6,6 +6,10 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^2.8.2",
     "stripe": "^22.6.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
   }
 }

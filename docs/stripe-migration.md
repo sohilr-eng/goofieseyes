@@ -219,27 +219,37 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook
 stripe trigger checkout.session.completed
 ```
 
-## Step 5 — Digital delivery (sent by hand)
+## Step 5 — Digital delivery
 
-Decided 2026-09-21: digital files are emailed **by hand**, within 24 hours. The
-site only holds the 1200px web copies the admin portal makes on upload
-(`admin/server.js`, sharp resize), not the originals a buyer is paying $20–25
-for, and prints are not the main line of business yet.
+Decided 2026-11-02: digital files and the free looks are delivered **instantly**
+by an expiring link. This replaces the hand-sent flow from 2026-09-21 for
+everything with an uploaded original.
 
-How an order runs:
+The site only holds 1200px web copies, so the originals live in the private
+Blob store `goofieseyes-files`. To add or replace one:
 
-1. The buyer gets a confirmation promising the file within 24 hours. Replies go
-   to goofiesfotos@gmail.com, because `orders@goofieseyes.live` has no inbox.
-2. You get an email titled **"Send file: <photo> — new digital order"** naming
-   the file. **Reply to it with the original attached.** The reply goes
-   straight to the buyer.
+1. Put the original anywhere under `D:\photography\prints`, named after its
+   camera file (`IMG_3850.jpg` sells as `img-3850.webp`). Looks are zips in
+   `D:\ASSETS\Looks\downloads`.
+2. Run `node scripts/upload-originals.js`. It uploads what changed and rewrites
+   `content/data/deliverables.json`.
+3. Commit `deliverables.json`. Delivery only switches on with that deploy.
 
-The checkout line item, the checkout summary ("Email · within 24 hours") and
-the success page all say 24 hours, not instant.
+How an order runs: `confirmDigital()` in `api/stripe-webhook.js` looks the
+product up in `deliverables.json`, presigns a 7-day link (`lib/delivery.js`) and
+emails it. Links are presigned because a Vercel Function can't return more than
+4.5 MB, and 7 days is the most Blob allows. An expired link is re-sent by hand.
 
-If this becomes a chore, the automatic version is: upload originals to private
-storage (Supabase Storage, which is already connected) and email an expiring
-signed link from `confirmDigital()` in `api/stripe-webhook.js`.
+A digital file **not** in `deliverables.json` falls back to the old way. The
+buyer is promised the file within 24 hours, and you get **"Send file: <photo> —
+new digital order"**. Reply to it with the original attached; the reply goes to
+the buyer. Checkout and the success page say 24 hours for those items only.
+
+Free looks are $0 Checkout Sessions (`type: 'look'`). They complete with
+`payment_status: 'no_payment_required'` and no PaymentIntent, and appear in the
+Dashboard under [no-cost orders](https://dashboard.stripe.com/no-cost-orders),
+not Payments. Each one also creates a Stripe Customer, and sends you a "Free
+download" email saying whether they agreed to hear about new looks.
 
 **The email sender has to be verified, or no email goes out at all.** Both
 the webhook and the contact form fall back to `onboarding@resend.dev`, Resend's
@@ -325,7 +335,3 @@ These are real and worth knowing about; none block the migration.
 - **No Content-Security-Policy header.** `vercel.json` sets caching headers only.
   Worth adding, per the
   [integration security guide](https://docs.stripe.com/security/guide.md).
-- **`playwright` is undeclared.** It sits in `node_modules` but not in
-  `package.json`, so any `npm install` prunes it and the scroll-scrub bench
-  scripts stop working until it is reinstalled. Declaring it as a devDependency
-  would settle this.

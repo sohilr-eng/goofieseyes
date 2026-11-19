@@ -1,0 +1,22 @@
+{
+  "prints": {
+    "dsc02835.webp": "prints/DSC02835.jpg",
+    "dsc02894.webp": "prints/DSC02894.jpg",
+    "dsc02877.webp": "prints/DSC02877.jpg",
+    "dsc03045.webp": "prints/DSC03045.jpg",
+    "img-7521.webp": "prints/IMG_7521.jpg",
+    "img-3850.webp": "prints/IMG_3850.jpg",
+    "img-3824.webp": "prints/IMG_3824.jpg",
+    "img-3839.webp": "prints/IMG_3839.jpg",
+    "img-5034.webp": "prints/IMG_5034.jpg",
+    "img-4221.webp": "prints/IMG_4221.jpg",
+    "img-4244.webp": "prints/IMG_4244.jpg",
+    "img-4287-1778687843535.webp": "prints/IMG_4287.jpg",
+    "img-4313-1778687848239.webp": "prints/IMG_4313.jpg",
+    "img-4318.webp": "prints/IMG_4318.jpg"
+  },
+  "looks": {
+    "goofies-new-eyes": "looks/GoofiesNewEyes.zip",
+    "goofies-method": "looks/GoofiesMethod.zip"
+  }
+}

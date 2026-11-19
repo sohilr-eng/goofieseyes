@@ -1,5 +1,8 @@
 /**
- * Checkout for prints — physical fine art prints and digital downloads.
+ * Checkout for the shop — physical fine art prints, digital downloads, and the
+ * free looks. Looks go through Checkout at $0 so every download leaves a named
+ * order and a real email address, and Stripe asks for no card when the total is
+ * zero.
  *
  * Unlike request-pressing.js, this endpoint uses the Stripe SDK rather than
  * raw fetch. Two reasons: the sibling webhook needs the SDK's vetted signature
@@ -18,12 +21,44 @@
 const fs     = require('fs');
 const path   = require('path');
 const Stripe = require('stripe');
+const { deliverableFor } = require('../lib/delivery');
 
 // Tags these sessions in the Dashboard so this flow can be compared against
 // any other checkout surface added later.
 const INTEGRATION_IDENTIFIER = 'goofieseyes_prints_kqmxbtwz';
 
 const SHIPPING_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'NZ', 'TT'];
+
+// No automatic_tax and no billing address: there is nothing to tax at $0, and
+// asking for an address would only cost downloads.
+function lookParams(look, origin, { shippingName, customerEmail, marketingOptIn }) {
+  const params = {
+    mode: 'payment',
+    line_items: [{
+      price_data: {
+        currency: 'usd',
+        product_data: {
+          name: `${look.title} (${look.kind})`,
+          description: 'Free download · Emailed instantly'
+        },
+        unit_amount: 0
+      },
+      quantity: 1
+    }],
+    integration_identifier: INTEGRATION_IDENTIFIER,
+    metadata: {
+      product_id: look.id,
+      product_title: look.title,
+      type: 'look',
+      customer_name: shippingName || '',
+      marketing_opt_in: marketingOptIn ? 'yes' : 'no'
+    },
+    success_url: `${origin}/order-success.html?session_id={CHECKOUT_SESSION_ID}&type=look&delivery=instant`,
+    cancel_url: `${origin}/looks.html`
+  };
+  if (customerEmail) params.customer_email = customerEmail;
+  return params;
+}
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -33,25 +68,32 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const { productId, type, size, customerEmail, shippingName } = req.body;
+  const { productId, type, size, customerEmail, shippingName, marketingOptIn } = req.body;
   const isDigital = type === 'digital';
+  const isLook = type === 'look';
 
-  // ── Load prints catalog from static file (price validated server-side) ──
-  let prints;
+  // ── Load catalogs from static files (prices validated server-side) ──────
+  let prints, sizePrices, looks;
   try {
     const printsPath = path.join(__dirname, '..', 'content', 'data', 'prints.json');
+    const sizesPath  = path.join(__dirname, '..', 'content', 'data', 'print-sizes.json');
+    const looksPath  = path.join(__dirname, '..', 'content', 'data', 'looks.json');
     prints = JSON.parse(fs.readFileSync(printsPath, 'utf8')).prints || [];
+    sizePrices = JSON.parse(fs.readFileSync(sizesPath, 'utf8')).sizes || [];
+    looks = JSON.parse(fs.readFileSync(looksPath, 'utf8')).looks || [];
   } catch (e) {
     return res.status(500).json({ error: 'Could not load product catalog' });
   }
 
-  const print = prints.find(p => p.filename === productId);
-  if (!print) return res.status(400).json({ error: 'Product not found' });
+  const look = isLook ? looks.find(l => l.id === productId) : null;
+  const print = isLook ? null : prints.find(p => p.filename === productId);
+  if (!look && !print) return res.status(400).json({ error: 'Product not found' });
 
   // ── Validate physical size ───────────────────────────────────────────────
-  if (!isDigital) {
+  const sizePrice = sizePrices.find(s => s.size === size);
+  if (print && !isDigital) {
     if (!size) return res.status(400).json({ error: 'Size is required for physical prints' });
-    if (!print.sizes || !print.sizes.includes(size)) {
+    if (!print.sizes || !print.sizes.includes(size) || !sizePrice) {
       return res.status(400).json({ error: 'Invalid size for this product' });
     }
   }
@@ -65,18 +107,35 @@ module.exports = async function handler(req, res) {
   const host     = req.headers['x-forwarded-host'] || req.headers.host;
   const origin   = `${protocol}://${host}`;
 
-  // Price in cents — use type-specific price, fall back to legacy `price` field
+  if (look) {
+    try {
+      const session = await stripe.checkout.sessions.create(
+        lookParams(look, origin, { shippingName, customerEmail, marketingOptIn })
+      );
+      return res.status(200).json({ url: session.url });
+    } catch (err) {
+      console.error('Stripe error:', err.message);
+      const status = err.statusCode && err.statusCode < 500 ? 400 : 502;
+      return res.status(status).json({ error: err.message || 'Stripe error' });
+    }
+  }
+
+  // Price in cents. A file is priced per photograph; a print is priced by size,
+  // the same for every photograph, from print-sizes.json.
   const rawPrice = isDigital
     ? (print.digitalPrice ?? print.price ?? 0)
-    : (print.physicalPrice ?? print.price ?? 0);
+    : sizePrice.price;
   const unitAmount = Math.round(Number(rawPrice) * 100);
   if (!unitAmount || unitAmount <= 0) {
     return res.status(400).json({ error: 'Invalid product price' });
   }
 
+  // A photograph without an uploaded original is still sold, and sent by hand.
+  const instant = isDigital && Boolean(deliverableFor('prints', productId));
+
   const productName = print.title || print.filename;
   const lineItemDescription = isDigital
-    ? 'High-Resolution Digital File · Emailed within 24 hours'
+    ? `High-Resolution Digital File · Emailed ${instant ? 'instantly' : 'within 24 hours'}`
     : `${size} · Limited Edition Fine Art Print${print.portfolioName ? ' · ' + print.portfolioName : ''}`;
 
   const imageUrl = `${origin}/content/photos/${print.filename}`;
@@ -120,7 +179,7 @@ module.exports = async function handler(req, res) {
       type: type || 'physical',
       customer_name: shippingName || ''
     },
-    success_url: `${origin}/order-success.html?session_id={CHECKOUT_SESSION_ID}&type=${isDigital ? 'digital' : 'physical'}`,
+    success_url: `${origin}/order-success.html?session_id={CHECKOUT_SESSION_ID}&type=${isDigital ? 'digital' : 'physical'}${instant ? '&delivery=instant' : ''}`,
     cancel_url: `${origin}/print-checkout.html?product=${encodeURIComponent(productId)}&type=${isDigital ? 'digital' : 'physical'}`
   };
 

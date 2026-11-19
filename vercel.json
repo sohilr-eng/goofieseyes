@@ -7,7 +7,9 @@
     { "source": "/studio/:path*", "destination": "/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/privacy", "destination": "/privacy.html" }
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/shop", "destination": "/prints.html" },
+    { "source": "/looks", "destination": "/looks.html" }
   ],
   "headers": [
     {

@@ -13,15 +13,17 @@
  *   RESEND_API_KEY               (required) — reused from request-pressing.js
  *   PRESSING_TO / PRESSING_FROM  (optional) — same defaults as request-pressing.js
  *
- * Digital files are sent by hand, not linked. The site only holds the 1200px
- * web copies the admin portal makes on upload, not the originals a buyer pays
- * for, so the buyer gets a confirmation with a 24-hour promise and the owner
- * notice says which original to send — replying to it reaches the buyer.
+ * Files are delivered here too. Anything listed in deliverables.json gets an
+ * expiring private link straight away (see lib/delivery.js). A digital file
+ * that isn't listed falls back to the old way: the buyer gets a 24-hour promise
+ * and the owner notice says which original to send — replying to it reaches
+ * the buyer.
  */
 
 const Stripe = require('stripe');
+const { LINK_DAYS, deliverableFor, downloadLink } = require('../lib/delivery');
 
-const DEFAULT_TO   = 'goofiesfotos@gmail.com';
+const DEFAULT_TO  = 'goofiesfotos@gmail.com';
 const DEFAULT_FROM = 'GoofiesEyes <onboarding@resend.dev>';
 
 // Signature verification needs the exact bytes Stripe signed. Vercel's Node
@@ -88,6 +90,50 @@ async function sendEmail({ to, replyTo, subject, html, text }) {
 
 /* ── Fulfilment ─────────────────────────────────────────────────────────── */
 
+function deliveryFor(session) {
+  const meta = session.metadata || {};
+  return deliverableFor(meta.type === 'look' ? 'looks' : 'prints', meta.product_id);
+}
+
+function downloadEmail(session, title, link) {
+  const isLook = session.metadata.type === 'look';
+  const ref = orderRef(session.id);
+  const intro = isLook
+    ? `Here is your free download of ${title}.`
+    : `Here is the full-resolution digital file of ${title}.`;
+  const note = `This link works for ${LINK_DAYS} days, so save the file somewhere safe. ` +
+    `If it runs out or anything goes wrong, just reply to this email.`;
+
+  return {
+    subject: `Your download: ${title}`,
+    html: `
+      <h2 style="font-family:Georgia,serif">${isLook ? 'Enjoy' : 'Thank you for your order'}</h2>
+      <p>${escapeHtml(intro)}</p>
+      <p><a href="${escapeHtml(link)}" style="display:inline-block;padding:12px 20px;background:#12110f;color:#f7f4ee;text-decoration:none">Download ${escapeHtml(title)}</a></p>
+      <p>${escapeHtml(note)}</p>
+      <p style="color:#666">Order ref: ${escapeHtml(ref)}</p>
+    `,
+    text: `${intro}\n\nDownload: ${link}\n\n${note}\n\nOrder ref: ${ref}\n`
+  };
+}
+
+function handSentEmail(session, title) {
+  const ref = orderRef(session.id);
+  return {
+    subject: 'Your GoofiesEyes order',
+    html: `
+      <h2 style="font-family:Georgia,serif">Thank you for your order</h2>
+      <p>You bought the full-resolution digital file of <strong>${escapeHtml(title)}</strong>.</p>
+      <p>It will be emailed to this address within 24 hours. Any questions in the
+         meantime, just reply to this email.</p>
+      <p style="color:#666">Order ref: ${escapeHtml(ref)}</p>
+    `,
+    text: `Thank you for your order.\n\nYou bought the full-resolution digital file of ${title}.\n` +
+      `It will be emailed to this address within 24 hours. Any questions, just reply to this email.\n\n` +
+      `Order ref: ${ref}\n`
+  };
+}
+
 async function confirmDigital(session) {
   const meta = session.metadata || {};
   const title = meta.product_title || meta.product_id;
@@ -98,25 +144,17 @@ async function confirmDigital(session) {
     return;
   }
 
-  const html = `
-    <h2 style="font-family:Georgia,serif">Thank you for your order</h2>
-    <p>You bought the full-resolution digital file of <strong>${escapeHtml(title)}</strong>.</p>
-    <p>It will be emailed to this address within 24 hours. Any questions in the
-       meantime, just reply to this email.</p>
-    <p style="color:#666">Order ref: ${escapeHtml(orderRef(session.id))}</p>
-  `;
-  const text = `Thank you for your order.\n\nYou bought the full-resolution digital file of ${title}.\n` +
-    `It will be emailed to this address within 24 hours. Any questions, just reply to this email.\n\n` +
-    `Order ref: ${orderRef(session.id)}\n`;
+  const pathname = deliveryFor(session);
+  const message = pathname
+    ? downloadEmail(session, title, await downloadLink(pathname))
+    : handSentEmail(session, title);
 
   // orders@goofieseyes.live has no inbox (the domain has no MX record), so
   // replies are pointed at the owner.
   await sendEmail({
     to: buyer,
     replyTo: process.env.PRESSING_TO || DEFAULT_TO,
-    subject: 'Your GoofiesEyes order',
-    html,
-    text
+    ...message
   });
 }
 
@@ -129,10 +167,12 @@ async function notifyOwner(session, kind) {
   const meta = session.metadata || {};
   const totals = session.total_details || {};
   const isDigital = kind === 'digital';
+  const isLook = kind === 'look';
+  const sendByHand = (isDigital || isLook) && !deliveryFor(session);
 
-  // Replying goes to the buyer (reply_to below), so for a digital order the
-  // whole job is: hit reply, attach the original, send.
-  const todo = isDigital
+  // Replying goes to the buyer (reply_to below), so for a hand-sent digital
+  // order the whole job is: hit reply, attach the original, send.
+  const todo = sendByHand
     ? `<p style="background:#FFF4D6;padding:10px 12px"><strong>To do:</strong> send the
          full-resolution original of <strong>${escapeHtml(meta.product_id)}</strong> within
          24 hours. Reply to this email with it attached — the reply goes to the buyer.</p>`
@@ -146,16 +186,22 @@ async function notifyOwner(session, kind) {
        (tax ${escapeHtml(money(totals.amount_tax, session.currency))})</p>
     <p><strong>Buyer:</strong> ${escapeHtml(details.name || meta.customer_name || '')}
        &lt;${escapeHtml(details.email || '')}&gt;</p>
-    ${addressLines ? `<p><strong>Ship to:</strong><br>${addressLines}</p>` : ''}
+    ${isLook ? `<p><strong>OK to email about new looks:</strong> ${escapeHtml(meta.marketing_opt_in || 'no')}</p>` : ''}
+    ${isDigital && !sendByHand ? '<p>The file was emailed to the buyer automatically.</p>' : ''}
+    ${addressLines && !isLook ? `<p><strong>Ship to:</strong><br>${addressLines}</p>` : ''}
     <p style="color:#666">Session: ${escapeHtml(session.id)}</p>
   `;
 
   await sendEmail({
     to: process.env.PRESSING_TO || DEFAULT_TO,
     replyTo: details.email || undefined,
-    subject: isDigital
-      ? `Send file: ${meta.product_title || meta.product_id} — new digital order`
-      : `New print order — ${meta.product_id || 'print'}`,
+    subject: isLook
+      ? `Free download: ${meta.product_title || meta.product_id}`
+      : sendByHand
+        ? `Send file: ${meta.product_title || meta.product_id} — new digital order`
+        : isDigital
+          ? `New digital order — ${meta.product_title || meta.product_id}`
+          : `New print order — ${meta.product_id || 'print'}`,
     html,
     text: html.replace(/<[^>]+>/g, ' ')
   });
@@ -190,7 +236,8 @@ module.exports = async function handler(req, res) {
       // `completed` fires as soon as checkout finishes, which for a delayed
       // payment method is before the money arrives; `async_payment_succeeded`
       // is the one that fires later. Both funnel here and both are gated on
-      // payment_status, so exactly one of them fulfils.
+      // payment_status, so exactly one of them fulfils. A free look arrives as
+      // `completed` with payment_status no_payment_required and no PaymentIntent.
       case 'checkout.session.completed':
       case 'checkout.session.async_payment_succeeded': {
         const session = event.data.object;
@@ -200,9 +247,10 @@ module.exports = async function handler(req, res) {
           break;
         }
 
-        const isDigital = session.metadata && session.metadata.type === 'digital';
-        if (isDigital) await confirmDigital(session);
-        await notifyOwner(session, isDigital ? 'digital' : 'print');
+        const type = session.metadata && session.metadata.type;
+        const kind = type === 'digital' || type === 'look' ? type : 'print';
+        if (kind !== 'print') await confirmDigital(session);
+        await notifyOwner(session, kind);
         break;
       }
 
