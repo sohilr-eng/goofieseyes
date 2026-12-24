@@ -361,7 +361,7 @@
       var portrait = p.orientation === 'portrait';
       var tag = [p.client, p.format, p.year].filter(Boolean).join(' · ');
       return '' +
-        '<article class="gf-film gf-film--' + (portrait ? 'portrait' : 'landscape') + '">' +
+        '<article id="' + esc(p.slug) + '" class="gf-film gf-film--' + (portrait ? 'portrait' : 'landscape') + '">' +
           '<figure class="gf-film-frame" data-film="' + i + '"' +
             (p.aspectRatio === '4 / 3' ? ' style="aspect-ratio: 4 / 3"' : '') + '>' +
             '<video id="film-v-' + i + '" preload="none" playsinline muted loop ' +
@@ -399,6 +399,11 @@
 
     state.hidden = true;
     wireFilms(pieces);
+
+    /* The films arrive after the browser has already looked for #film-04. */
+    var linked = pieces.some(function (p) { return '#' + p.slug === window.location.hash; }) &&
+      document.getElementById(window.location.hash.slice(1));
+    if (linked) linked.scrollIntoView();
 
     /* Tell search engines what the films are. */
     var ld = document.getElementById('pro-ld');

@@ -132,6 +132,57 @@
     </div>
   </header>
 
+  <!-- ─── the offers ─── -->
+  <section class="gf-work-services" id="services" aria-labelledby="services-title">
+    <div class="gf-work-services-inner">
+      <h2 class="gf-display" id="services-title">What I can do for you.</h2>
+      <article class="gf-work-service" id="monthly-video">
+        <h3>Monthly video</h3>
+        <div>
+          <p>We plan a regular shoot around what your business needs to show. I film it, then cut it into short videos for the month. You stay visible without filming yourself every day.</p>
+          <a class="gf-cta-tab" href="#book">Book the intro call <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+        </div>
+        <div>
+          <h4>What you get</h4>
+          <ul>
+            <li>A planned shoot</li>
+            <li>Short videos cut for your channels</li>
+            <li>One person from the plan to the edit</li>
+          </ul>
+        </div>
+      </article>
+      <article class="gf-work-service" id="brand-films">
+        <h3>Brand films and photography</h3>
+        <div>
+          <p>For a launch, a new space, or a business that needs one strong piece. We work out where it will be used first, and I plan the shoot around that. You get a written quote after the call.</p>
+          <a class="gf-cta-tab" href="#book">Book the intro call <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+        </div>
+        <div>
+          <h4>What you get</h4>
+          <ul>
+            <li>A brand film or launch spot</li>
+            <li>A film about your space or shop</li>
+            <li>A set of photographs</li>
+          </ul>
+        </div>
+      </article>
+      <article class="gf-work-service" id="coaching">
+        <h3>Personal brand coaching</h3>
+        <div>
+          <p>For people who film themselves and want direction. The first month sorts out your page and what you talk about. After that we meet every week to review what you posted and plan what comes next.</p>
+          <a class="gf-cta-tab" href="#book">Book the intro call <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+        </div>
+        <div>
+          <h4>What you get</h4>
+          <ul>
+            <li>Month one: an audit, your brand, your content pillars and a roadmap</li>
+            <li>Then a weekly call with a review and a plan</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ─── the form ─── -->
   <section class="gf-press gf-work-write" id="write" aria-labelledby="write-title">
     <form class="gf-slip gf-work-form" id="work-form" novalidate>
@@ -154,9 +205,11 @@
           <span>Project type</span>
           <select name="project" required>
             <option value="" selected disabled>Choose one</option>
+            <option value="monthly">Monthly video</option>
             <option value="film">Brand or launch film</option>
             <option value="photo">Photography</option>
             <option value="space">A space or shop</option>
+            <option value="coaching">Personal brand coaching</option>
             <option value="other">Something else</option>
           </select>
         </label>
@@ -230,6 +283,8 @@
         <a href="prints.html">Prints</a>
         <a href="journal.html">Journal</a>
         <a href="mailto:contact@goofieseyes.com">Email</a>
+        <a href="https://www.instagram.com/goofieseyes/" rel="me noopener">Instagram</a>
+        <a href="https://www.linkedin.com/company/goofieseyes" rel="me noopener">LinkedIn</a>
         <a href="privacy.html">Privacy</a>
       </div>
       <div>Photography and motion</div>
@@ -316,11 +371,36 @@ var CAL_LINK = 'goofieseyes/intro';
     });
   }
 
+  /* ---------- links to a section below the calendar ----------
+     The calendar grows by more than a screen when it arrives, which would push
+     #services and the rest out from under the visitor. Keep the linked section
+     in place until they scroll, tap or press a key, or ten seconds pass. */
+  function holdAnchor() {
+    var target = window.location.hash.length > 1 &&
+      document.getElementById(window.location.hash.slice(1));
+    if (!target || target.id === 'book' || !('ResizeObserver' in window)) return;
+
+    function hold() { target.scrollIntoView(); }
+    var watcher = new ResizeObserver(hold);
+    var timer = window.setInterval(hold, 300);   /* the observer can lag a slow embed */
+    var events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    function release() {
+      watcher.disconnect();
+      window.clearInterval(timer);
+      events.forEach(function (name) { window.removeEventListener(name, release); });
+    }
+    events.forEach(function (name) { window.addEventListener(name, release, { passive: true }); });
+    watcher.observe(document.getElementById('cal-inline'));
+    window.setTimeout(release, 10000);
+  }
+
   /* ---------- the form ----------
      /api/request-pressing takes name, email, kind, message and the honeypot.
      Project type, budget and date are folded into the message so the endpoint
      stays unchanged; `kind` picks the closest of its existing categories. */
   var PROJECTS = {
+    monthly: { label: 'Monthly video', kind: 'motion' },
+    coaching: { label: 'Personal brand coaching', kind: 'other' },
     film: { label: 'Brand or launch film', kind: 'motion' },
     photo: { label: 'Photography', kind: 'commission' },
     space: { label: 'A space or shop', kind: 'motion' },
@@ -404,6 +484,7 @@ var CAL_LINK = 'goofieseyes/intro';
   function boot() {
     initCal();
     initForm();
+    holdAnchor();
   }
 
   if (document.readyState === 'loading') {

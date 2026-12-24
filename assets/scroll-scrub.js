@@ -126,6 +126,8 @@
 
     var running = false;
     var visible = true;
+    var near = false;        /* the clip is several MB: wait until it is close */
+    var nearObserver = null;
     var lastFrameTime = 0;
 
     var seekPending = false;
@@ -174,7 +176,7 @@
 
     function loadClip() {
       var source = sourceFor();
-      if (reduceMotion || destroyed || state.loading || state.ready || state.failed || !source) {
+      if (!near || reduceMotion || destroyed || state.loading || state.ready || state.failed || !source) {
         return;
       }
 
@@ -329,6 +331,8 @@
 
     function readScroll() {
       var pageY = window.scrollY || window.pageYOffset;
+      /* Measured live: content above the film can change height after load. */
+      rootTop = root.getBoundingClientRect().top + pageY;
       var y = clamp(pageY - rootTop, 0, total);
       var length = Math.max(state.end - state.start, 1);
       var local = clamp((y - state.start) / length);
@@ -506,6 +510,16 @@
         }
       }, { rootMargin: '250px 0px' });
       observer.observe(root);
+
+      nearObserver = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        near = true;
+        nearObserver.disconnect();
+        loadClip();
+      }, { rootMargin: '1500px 0px' });
+      nearObserver.observe(root);
+    } else {
+      near = true;
     }
 
     layout();
@@ -516,6 +530,7 @@
       destroyed = true;
       window.cancelAnimationFrame(frame);
       if (observer) observer.disconnect();
+      if (nearObserver) nearObserver.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('orientationchange', layout);

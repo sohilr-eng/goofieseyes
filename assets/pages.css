@@ -667,6 +667,7 @@
 }
 
 .gf-film {
+  scroll-margin-top: calc(var(--gf-nav-h) + 0.5rem);
   display: grid;
   gap: clamp(1.4rem, 3vw, 2.4rem);
   align-items: start;
@@ -1226,6 +1227,77 @@
   font-size: 0.95rem;
   line-height: 1.5;
   color: rgba(247, 244, 238, 0.68);
+}
+
+/* ---------- the three offers ---------- */
+.gf-work-services {
+  background: var(--gf-paper);
+  color: var(--gf-ink);
+  padding: clamp(4rem, 8vw, 6.5rem) clamp(1rem, 4vw, 2.6rem);
+  scroll-margin-top: 0;
+}
+
+.gf-work-services-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gf-work-services h2 {
+  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+}
+
+.gf-work-service {
+  display: grid;
+  gap: 1.4rem;
+  padding: 2rem 0 2.6rem;
+  border-top: 1px solid var(--gf-ink);
+  scroll-margin-top: calc(var(--gf-nav-h) + 0.5rem);
+}
+
+.gf-work-service h3 {
+  margin: 0;
+  font-family: var(--gf-serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 1;
+}
+
+.gf-work-service p {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 1.06rem;
+  line-height: 1.55;
+  color: var(--gf-ink-soft);
+}
+
+.gf-work-service .gf-cta-tab {
+  margin-top: 1.4rem;
+}
+
+.gf-work-service h4 {
+  margin: 0 0 0.6rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.gf-work-service ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gf-work-service li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--gf-line);
+  line-height: 1.45;
+}
+
+@media (min-width: 900px) {
+  .gf-work-service {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
 }
 
 /* ---------- the form ---------- */

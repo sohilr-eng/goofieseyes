@@ -103,6 +103,9 @@
 
 .scroll-scrub__story {
   position: relative;
+  /* clip, not hidden: the scrim bleeds past the edge on phones, and hidden
+     would make this a scroll container and break the sticky pin. */
+  overflow-x: clip;
   z-index: 3;
   margin-top: -100svh;
   pointer-events: none;

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>GoofiesEyes — photography, filed like records</title>
-  <meta name="description" content="A photographer's collection as a record crate: wildlife, landscape, portrait and travel work from Trinidad and Tobago, the Smoky Mountains and New York City, plus gallery-quality prints." />
+  <title>GoofiesEyes | Films and photography for businesses</title>
+  <meta name="description" content="Brand films, monthly video and photographs for businesses, shot, graded and cut by one person. Based in New York City and Trinidad and Tobago. Book a 20-minute call." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://goofieseyes.com/" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="GoofiesEyes — photography, filed like records" />
-  <meta property="og:description" content="A photographer's collection as a record crate: wildlife, landscape, portrait and travel work, plus gallery-quality prints." />
+  <meta property="og:title" content="GoofiesEyes | Films and photography for businesses" />
+  <meta property="og:description" content="Brand films, monthly video and photographs for businesses, shot, graded and cut by one person. Based in New York City and Trinidad and Tobago. Book a 20-minute call." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://goofieseyes.com/" />
   <meta property="og:site_name" content="GoofiesEyes" />
@@ -20,8 +20,8 @@
   <meta property="og:image:alt" content="A shelf of records, each one a GoofiesEyes photography collection" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://goofieseyes.com/assets/og-image.jpg" />
-  <meta name="twitter:title" content="GoofiesEyes — photography, filed like records" />
-  <meta name="twitter:description" content="A photographer's collection as a record crate: wildlife, landscape, portrait and travel work, plus gallery-quality prints." />
+  <meta name="twitter:title" content="GoofiesEyes | Films and photography for businesses" />
+  <meta name="twitter:description" content="Brand films, monthly video and photographs for businesses, shot, graded and cut by one person. Based in New York City and Trinidad and Tobago. Book a 20-minute call." />
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -31,17 +31,17 @@
       "@type": "WebSite",
       "name": "GoofiesEyes",
       "url": "https://goofieseyes.com/",
-      "description": "A photography collection filed like a record crate — wildlife, landscape, portrait and travel work, plus fine art prints."
+      "description": "Brand films, monthly video and photographs for businesses, shot, graded and cut by one person. Based in New York City and Trinidad and Tobago. Book a 20-minute call."
     },
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "GoofiesEyes",
       "url": "https://goofieseyes.com/",
-      "jobTitle": "Photographer",
+      "jobTitle": "Filmmaker and photographer",
       "email": "contact@goofieseyes.com",
-      "knowsAbout": ["wildlife photography", "landscape photography", "street photography", "documentary photography", "portrait photography", "fine art prints"],
-      "sameAs": []
+      "knowsAbout": ["brand films", "social video", "wildlife photography", "landscape photography", "street photography", "documentary photography", "portrait photography", "fine art prints"],
+      "sameAs": ["https://www.instagram.com/goofieseyes/", "https://www.linkedin.com/company/goofieseyes"]
     }
   ]
   </script>
@@ -80,10 +80,7 @@
 </head>
 <body class="gf-body">
 
-<!-- Targets the reel, not the crate: the point is to clear the scroll-scrub
-     band, and the reel is now the first real content under it. Sending the link
-     to #crate would skip past the portfolio as well. -->
-<a class="gf-skip" href="#reel">Skip the animation</a>
+<a class="gf-skip" href="#services">Skip the opening film</a>
 
 <main class="gf" id="top">
 
@@ -91,31 +88,138 @@
   <nav class="gf-nav">
     <a class="gf-wordmark" href="#top">goofieseyes</a>
     <div class="gf-nav-links gf-meta">
-      <a href="#crate">The crate</a>
       <a href="professional.html">Portfolio</a>
-      <a href="#now-playing">Now playing</a>
-      <a href="#video">Video</a>
+      <a href="work.html#services">Services</a>
+      <a href="#crate">The crate</a>
       <a href="prints.html">Prints</a>
       <a href="journal.html">Journal</a>
-      <a class="gf-nav-work" href="work.html">Work with me</a>
+      <a class="gf-nav-work" href="work.html#book">Book a call</a>
     </div>
     <button class="gf-burger" type="button" aria-expanded="false" aria-label="Toggle navigation" aria-controls="gf-mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
+  <!-- Phones only. Outside .gf-nav on purpose: the nav's difference blend goes
+       illegible over mid-tones, and this one has to read over everything. -->
+  <a class="gf-home-call gf-meta" href="work.html#book">Book a call</a>
+
   <div class="gf-mobile-menu" id="gf-mobile-menu">
-    <a href="#crate">The crate</a>
     <a href="professional.html">Portfolio</a>
-    <a href="#now-playing">Now playing</a>
-    <a href="#video">Video</a>
-    <a href="#liner-notes">Liner notes</a>
+    <a href="work.html#services">Services</a>
+    <a href="#crate">The crate</a>
     <a href="prints.html">Prints</a>
     <a href="journal.html">Journal</a>
-    <a class="gf-nav-work" href="work.html">Work with me</a>
+    <a class="gf-nav-work" href="work.html#book">Book a call</a>
   </div>
 
-  <!-- ─── 1. the journey: scroll-scrub film ─── -->
+  <!-- ─── 1. the offer ───
+       The clip is silent and decorative. The poster is its closing frame, so
+       with no video the picture still shows both chairs filled. -->
+  <header class="gf-home-hero" id="hero">
+    <div class="gf-home-hero-media" aria-hidden="true">
+      <img id="hero-poster" src="/assets/film/home-hero-poster.jpg" alt=""
+           width="1600" height="900" fetchpriority="high">
+      <video id="hero-video" muted loop playsinline preload="none" hidden></video>
+    </div>
+    <div class="gf-home-hero-inner">
+      <div class="gf-home-hero-head">
+        <p class="gf-meta gf-home-kicker">Film and photography · New York City · Trinidad and Tobago</p>
+        <h1>I make films for businesses.</h1>
+      </div>
+      <div class="gf-home-hero-side">
+        <p class="gf-home-lede">
+          Brand films, monthly video and photographs. I shoot them, grade them
+          and cut them myself.
+        </p>
+        <div class="gf-home-actions">
+          <a class="gf-home-book" href="work.html#book">Book a 20-minute call</a>
+          <a class="gf-cta-tab" href="professional.html">Watch the films <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+        </div>
+        <a class="gf-meta gf-home-credit" href="#kingsman">Both Chairs · Kingsman Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── 2. services ─── -->
+  <section class="gf-home-services" id="services" aria-labelledby="services-title">
+    <h2 class="gf-display" id="services-title">What I can do for you.</h2>
+    <ul class="gf-home-offers">
+      <li>
+        <h3>Monthly video</h3>
+        <p>One regular shoot, cut into short videos for the month. You stay visible without filming yourself every day.</p>
+        <a class="gf-cta-tab" href="work.html#monthly-video" aria-label="More on monthly video">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+      </li>
+      <li>
+        <h3>Brand films and photography</h3>
+        <p>One film, launch spot or set of photographs, planned around where it will be used.</p>
+        <a class="gf-cta-tab" href="work.html#brand-films" aria-label="More on brand films and photography">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+      </li>
+      <li>
+        <h3>Personal brand coaching</h3>
+        <p>For people who film themselves. We audit your page, settle what you talk about, then review and plan together every week.</p>
+        <a class="gf-cta-tab" href="work.html#coaching" aria-label="More on personal brand coaching">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ─── 3. case studies ───
+       id="video" is what the other pages' "Video" link points at. Facts here
+       are the ones already published in the LinkedIn case studies. -->
+  <section class="gf-home-cases" id="video" aria-labelledby="cases-title">
+    <h2 class="gf-display" id="cases-title">Made for real shops.</h2>
+    <div class="gf-home-case-grid">
+      <article class="gf-home-case gf-home-case--wide" id="kingsman">
+        <a class="gf-home-still" href="professional.html#film-04" aria-label="Watch Both Chairs">
+          <img src="/assets/film/kingsman-case.jpg" width="1600" height="900" loading="lazy" decoding="async"
+               alt="A barber cutting a client's hair with clippers in front of a mirror">
+        </a>
+        <div class="gf-home-case-body">
+          <div>
+            <p class="gf-meta">Kingsman Studio · barbershop</p>
+            <h3>One shoot, three films.</h3>
+            <p>I filmed handheld on the shop floor, from the first clipper pass to the mirror at the end, then built three pieces from it.</p>
+          </div>
+          <ul class="gf-home-films gf-meta">
+            <li><a href="professional.html#film-01"><span>Fade Into a Smile</span><span>1:11</span></a></li>
+            <li><a href="professional.html#film-03"><span>Social Cut</span><span>0:36</span></a></li>
+            <li><a href="professional.html#film-04"><span>Both Chairs</span><span>0:31</span></a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="gf-home-case gf-home-case--tall" id="evie">
+        <a class="gf-home-still" href="professional.html#film-05" aria-label="Watch Close, By Design">
+          <img src="/assets/film/film-05-poster.jpg" width="1080" height="1920" loading="lazy" decoding="async"
+               alt="A barber shaping a client's face with a straight razor, seen close up">
+        </a>
+        <div class="gf-home-case-body">
+          <div>
+            <p class="gf-meta">Evie · brand identity film</p>
+            <h3>The part that isn't on the price list.</h3>
+            <p>A vertical film about closeness, trust and a community that comes back. The camera stays on the hands. No hard sell.</p>
+          </div>
+          <ul class="gf-home-films gf-meta">
+            <li><a href="professional.html#film-05"><span>Close, By Design</span><span>2:02</span></a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <a class="gf-cta-tab gf-home-all" href="professional.html">See all the films <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+  </section>
+
+  <!-- ─── 4. the ask ─── -->
+  <section class="gf-home-ask" aria-labelledby="ask-title">
+    <h2 class="gf-display" id="ask-title">Tell me what you're making.</h2>
+    <div>
+      <p class="gf-lede">A rough idea is plenty. After the call I send a written quote.</p>
+      <div class="gf-home-actions">
+        <a class="gf-home-book gf-home-book--ink" href="work.html#book">Book a 20-minute call</a>
+        <a class="gf-cta-tab" href="work.html#write">Or write to me <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 6. the personal work: scroll-scrub film ─── -->
   <section class="scroll-scrub"
            data-clip="/assets/video/vinyl-desktop-v3.mp4"
            data-mobile-clip="/assets/video/vinyl-mobile-v3.mp4"
@@ -129,7 +233,7 @@
           <picture class="scroll-scrub__picture">
             <source media="(max-width: 860px)" srcset="/assets/video/vinyl-mobile-v3-poster.jpg">
             <img class="scroll-scrub__poster" src="/assets/video/vinyl-desktop-v3-poster.jpg"
-                 alt="" decoding="async" fetchpriority="high">
+                 alt="" decoding="async" loading="lazy">
           </picture>
         </figure>
       </div>
@@ -167,7 +271,7 @@
         <div class="scroll-scrub__chapter-pin">
           <div class="scroll-scrub__copy">
             <p class="scroll-scrub__kicker">goofieseyes</p>
-            <h1 class="scroll-scrub__title">A collection of things I saw in the dark.</h1>
+            <h2 class="scroll-scrub__title">A collection of things I saw in the dark.</h2>
             <p class="scroll-scrub__body">
               Every series I have shot is filed here like a pressing: a circle, a
               catalogue number, a colour it kept from the place it was taken.
@@ -191,48 +295,7 @@
     </div>
   </section>
 
-  <!-- ─── 2. the reel: the professional portfolio, previewed ───
-       The first thing under the hero, and deliberately so: a visitor who is
-       here to hire sees commissioned work before the record-crate framing
-       starts. The clip is silent and decorative — everything it says is also
-       in the copy and in the link through to professional.html. -->
-  <section class="gf-reel" id="reel">
-    <div class="gf-reel-media" aria-hidden="true">
-      <img id="reel-poster" src="/assets/film/reel-hero-poster.jpg" alt=""
-           decoding="async" loading="lazy">
-      <video id="reel-video" muted loop playsinline preload="none" hidden></video>
-    </div>
-
-    <div class="gf-reel-inner">
-      <p class="gf-meta gf-reel-kicker">The portfolio · commissioned film</p>
-      <h2>Some of it moves.</h2>
-      <p class="gf-reel-lede">
-        Brand films, vertical spots and short narrative pieces — shot, graded
-        and cut by me. The reel is three pieces long and takes about two
-        minutes.
-      </p>
-
-      <ul class="gf-reel-index gf-meta" id="reel-index"></ul>
-
-      <div class="gf-reel-actions">
-        <a class="gf-cta-tab" href="professional.html">
-          See the portfolio
-          <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none">
-            <path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/>
-          </svg>
-        </a>
-        <a class="gf-cta-tab" href="work.html">
-          Work with me
-          <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none">
-            <path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/>
-          </svg>
-        </a>
-        <span class="gf-meta gf-reel-muted">Sound off</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── 3. the crate ─── -->
+  <!-- ─── 7. the crate ─── -->
   <section class="gf-crate" id="crate">
     <div class="gf-crate-head">
       <h2 class="gf-display">The crate</h2>
@@ -253,7 +316,7 @@
     </p>
   </section>
 
-  <!-- ─── 4. now playing ─── -->
+  <!-- ─── 8. now playing ─── -->
   <section class="gf-now" id="now-playing" hidden>
     <div class="gf-now-grid">
       <div class="gf-now-disc" id="now-disc">
@@ -273,40 +336,7 @@
     </div>
   </section>
 
-  <!-- ─── 5. video: the b-side ─── -->
-  <section class="gf-bside" id="video">
-    <p class="gf-meta">Side B · moving pictures</p>
-    <h2>The same eye, twenty four times a second.</h2>
-    <div class="gf-bside-grid">
-      <div><div class="gf-45"></div></div>
-      <div>
-        <!-- Replaced from motion.json on load. This is what stands if the fetch
-             fails, so it has to be true on its own — it used to say the films
-             were not filed yet, which stopped being true when they were. -->
-        <ul id="bside-list">
-          <li class="gf-bside-soon">
-            <span>Three films</span>
-            <span>Brand · narrative · vertical</span>
-          </li>
-        </ul>
-        <p class="gf-lede gf-bside-soon" id="bside-note"
-           style="margin-top: 1.4rem; max-width: 40ch; color: rgba(247,244,238,0.55)">
-          Commissioned brand films, a narrative short, and vertical work cut for
-          a phone. They play in full on the portfolio.
-        </p>
-        <a class="gf-cta-sleeve" href="professional.html" style="margin-top: 2rem">
-          <span>
-            Watch the films
-            <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none">
-              <path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/>
-            </svg>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── 6. liner notes ─── -->
+  <!-- ─── 9. liner notes ─── -->
   <section class="gf-liner" id="liner-notes">
     <div class="gf-liner-inner">
       <p class="gf-meta">Liner notes</p>
@@ -342,7 +372,7 @@
     </div>
   </section>
 
-  <!-- ─── 7. ask about a print ───
+  <!-- ─── 10. ask about a print ───
        Prints only now: anyone hiring for a shoot is sent to work.html. -->
   <section class="gf-press" id="pressing">
     <form class="gf-slip" id="pressing-form" novalidate>
@@ -378,7 +408,7 @@
             <path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/>
           </svg>
         </button>
-        <span class="gf-slip-note" id="slip-note" role="status">One slip, one reply.</span>
+        <span class="gf-slip-note" id="slip-note" role="status">I read every message myself.</span>
       </div>
     </form>
   </section>
@@ -394,6 +424,8 @@
         <a href="journal.html">Journal</a>
         <a href="#liner-notes">Liner notes</a>
         <a href="mailto:contact@goofieseyes.com">Email</a>
+        <a href="https://www.instagram.com/goofieseyes/" rel="me noopener">Instagram</a>
+        <a href="https://www.linkedin.com/company/goofieseyes" rel="me noopener">LinkedIn</a>
         <a href="privacy.html">Privacy</a>
       </div>
       <div>Photography and motion</div>
@@ -472,54 +504,22 @@
     section.hidden = false;
   }
 
-  /* ---------- motion: the b-side list and the reel's film index ----------
-     One fetch feeds both. Either half is allowed to be missing without taking
-     the other down: the b-side keeps its "being catalogued" placeholder and the
-     reel keeps its copy, which already stands on its own. */
-  function renderMotion() {
-    fetch('/content/data/motion.json')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        var pieces = data && data.pieces;
-        if (!pieces || !pieces.length) return;   // keep the placeholder
-
-        document.getElementById('bside-list').innerHTML = pieces.map(function (p) {
-          return '<li><span>' + esc(p.title) + '</span><span>' +
-            esc(p.format) + (p.runtime ? ' · ' + esc(p.runtime) : '') + '</span></li>';
-        }).join('');
-        var note = document.getElementById('bside-note');
-        if (note) note.hidden = true;
-
-        var index = document.getElementById('reel-index');
-        if (index) {
-          index.innerHTML = pieces.map(function (p) {
-            return '<li><b>' + esc(p.title) + '</b>' +
-              (p.runtime ? '<span>' + esc(p.runtime) + '</span>' : '') + '</li>';
-          }).join('');
-        }
-      })
-      .catch(function () { /* placeholder stands */ });
-  }
-
-  /* ---------- the reel's background clip ----------
-     Silent, looping and purely decorative, so it is held to the same bar as the
-     scroll-scrub film above it: nothing is fetched under reduced motion, and
-     nothing is fetched until the band is actually near the viewport. The poster
-     underneath is what a visitor sees in either case, so failure is invisible.
-
-     The <video> carries no src in the markup on purpose — a `media` attribute
-     on <source> is ignored inside <video>, so picking the weight in markup is
-     not possible and the browser would fetch whichever came first. */
-  function initReel() {
-    var video = document.getElementById('reel-video');
-    var poster = document.getElementById('reel-poster');
+  /* ---------- the hero clip ----------
+     Decorative, so nothing is fetched under reduced motion or data saver. The
+     poster stands until the clip is genuinely running. The <video> carries no
+     src in the markup because `media` on a <source> inside <video> is not
+     reliable, so the weight is picked here. */
+  function initHero() {
+    var video = document.getElementById('hero-video');
+    var poster = document.getElementById('hero-poster');
     if (!video) return;
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (navigator.connection && navigator.connection.saveData) return;
 
     var narrow = window.matchMedia('(max-width: 860px)').matches;
-    var src = narrow ? '/assets/film/reel-hero-960.mp4'
-                     : '/assets/film/reel-hero-1600.mp4';
+    var src = narrow ? '/assets/film/home-hero-960.mp4'
+                     : '/assets/film/home-hero-1600.mp4';
 
     function start() {
       if (!video.src) video.src = src;
@@ -531,7 +531,7 @@
       }).catch(function () { /* poster stands */ });
     }
 
-    var section = document.getElementById('reel');
+    var section = document.getElementById('hero');
     var inView = false;
 
     function resume() {
@@ -646,8 +646,7 @@
         console.error(err);
       });
 
-    renderMotion();
-    initReel();
+    initHero();
     initForm();
   }
 
