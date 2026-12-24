@@ -374,6 +374,7 @@
               '</span>' +
             '</button>' +
             '<div class="gf-film-bar">' +
+              (p.silent ? '<span></span>' :
               '<button class="gf-film-sound" type="button" data-sound="' + i + '" ' +
                       'aria-pressed="false" ' +
                       'aria-label="Turn sound on for ' + esc(p.title) + '">' +
@@ -383,7 +384,7 @@
                         'stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
                 '</svg>' +
                 '<span data-sound-label>Sound off</span>' +
-              '</button>' +
+              '</button>') +
               '<span class="gf-film-runtime">' + esc(p.runtime) + '</span>' +
             '</div>' +
           '</figure>' +

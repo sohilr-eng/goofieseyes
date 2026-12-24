@@ -82,6 +82,23 @@
       }
     },
     {
+      "slug": "man-or-muppet",
+      "title": "Man or Muppet",
+      "client": "Self-initiated",
+      "format": "Snippet",
+      "runtime": "0:20",
+      "seconds": 20,
+      "year": "2026",
+      "orientation": "landscape",
+      "silent": true,
+      "blurb": "Twenty seconds from a longer film about a grey cat, a small pink doll and a keyboard.",
+      "poster": "/assets/film/muppet-poster.jpg",
+      "sources": {
+        "hd": "/assets/film/muppet-1080.mp4",
+        "sd": "/assets/film/muppet-720.mp4"
+      }
+    },
+    {
       "slug": "nyfw",
       "title": "New York Fashion Week",
       "client": "",
