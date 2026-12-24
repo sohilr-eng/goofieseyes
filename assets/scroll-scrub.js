@@ -36,6 +36,11 @@
     var band = root.querySelector('[data-scroll-scrub-band]');
     if (!layer || !band) return;
 
+    var reel = root.querySelector('[data-scroll-scrub-reel]');
+    var reelChapter = root.querySelector('.scroll-scrub__chapter--reel');
+    var lastReveal = -1;
+    var lastIntro = -1;
+
     var clip = root.dataset.clip;
     var mobileClip = root.dataset.mobileClip;
     var linger = parseFloat(root.dataset.linger || '0');
@@ -329,6 +334,39 @@
       kick();
     }
 
+    /* The spindle hole's position in the 16:9 frame, by film progress. The
+     * circle follows it, so the films open out of the record itself. */
+    var HOLE = [[0.74, 0.525, 0.56], [0.776, 0.54, 0.58], [0.886, 0.615, 0.71], [1, 0.62, 0.72]];
+
+    function openReel(p) {
+      if (!reel) return;
+      var q = reduceMotion ? (p > 0.85 ? 1 : 0) : clamp((p - HOLE[0][0]) / (1 - HOLE[0][0]));
+      if (q === lastReveal) return;
+      lastReveal = q;
+
+      if (q >= 1) {
+        reel.style.clipPath = 'none';
+      } else if (q <= 0) {
+        reel.style.clipPath = '';
+      } else {
+        var i = 1;
+        while (i < HOLE.length - 1 && p > HOLE[i][0]) i++;
+        var a = HOLE[i - 1], b = HOLE[i];
+        var t = (p - a[0]) / (b[0] - a[0]);
+        /* Same crop as object-fit: cover, centred. */
+        var w = reel.clientWidth, h = reel.clientHeight;
+        var fw = Math.max(w, h * 16 / 9), fh = fw * 9 / 16;
+        var x = w / 2 + (a[1] + (b[1] - a[1]) * t - 0.5) * fw;
+        var y = h / 2 + (a[2] + (b[2] - a[2]) * t - 0.5) * fh;
+        var far = Math.sqrt(Math.pow(Math.max(x, w - x), 2) + Math.pow(Math.max(y, h - y), 2));
+        reel.style.clipPath = 'circle(' + (far * Math.pow(q, 1.8)).toFixed(1) + 'px at ' +
+          x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
+      }
+      if (reelChapter) {
+        reelChapter.style.setProperty('--ss-copy', String(clamp((q - 0.78) / 0.2)));
+      }
+    }
+
     function readScroll() {
       var pageY = window.scrollY || window.pageYOffset;
       /* Measured live: content above the film can change height after load. */
@@ -338,6 +376,18 @@
       var local = clamp((y - state.start) / length);
 
       state.target = linger ? lingerEase(local, linger) : local;
+      openReel(state.target);
+
+      /* The first copy fades as its pin lets go; on phones its scrim would
+       * otherwise ride up the record as a hard-edged dark block. */
+      if (reelChapter) {
+        var intro = reduceMotion ? 1 : Math.round(clamp((0.56 - local) / 0.2) * 100) / 100;
+        if (intro !== lastIntro) {
+          lastIntro = intro;
+          band.style.setProperty('--ss-copy', String(intro));
+          band.classList.toggle('is-gone', intro === 0);
+        }
+      }
 
       /* On the bar itself, not on the section. An unregistered custom property
        * inherits, so setting it on the root invalidated style for the whole

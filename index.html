@@ -113,57 +113,100 @@
     <a class="gf-nav-work" href="work.html#book">Book a call</a>
   </div>
 
-  <!-- ─── 1. the offer ───
-       The clip is silent and decorative. The poster is its closing frame, so
-       with no video the picture still shows both chairs filled. -->
-  <header class="gf-home-hero" id="hero">
-    <div class="gf-home-hero-media" aria-hidden="true">
-      <img id="hero-poster" src="/assets/film/home-hero-poster.jpg" alt=""
-           width="1600" height="900" fetchpriority="high">
-      <video id="hero-video" muted loop playsinline preload="none" hidden></video>
-    </div>
-    <div class="gf-home-hero-inner">
-      <div class="gf-home-hero-head">
-        <p class="gf-meta gf-home-kicker">Film and photography · New York City · Trinidad and Tobago</p>
-        <h1>I make films for businesses.</h1>
+  <!-- ─── 1. the opening: into the record, and out into the films ─── -->
+  <section class="scroll-scrub"
+           data-clip="/assets/video/vinyl-desktop-v3.mp4"
+           data-mobile-clip="/assets/video/vinyl-mobile-v3.mp4"
+           data-linger="0"
+           data-smooth="30"
+           data-fps="24"
+           data-frames="361">
+    <div class="scroll-scrub__stage">
+      <div class="scroll-scrub__media" aria-hidden="true">
+        <figure class="scroll-scrub__layer" data-scroll-scrub-layer>
+          <picture class="scroll-scrub__picture">
+            <source media="(max-width: 860px)" srcset="/assets/video/vinyl-mobile-v3-poster.jpg">
+            <img class="scroll-scrub__poster" src="/assets/video/vinyl-desktop-v3-poster.jpg"
+                 alt="" decoding="async" fetchpriority="high">
+          </picture>
+        </figure>
       </div>
-      <div class="gf-home-hero-side">
-        <p class="gf-home-lede">
-          Brand films, monthly video and photographs. I shoot them, grade them
-          and cut them myself.
-        </p>
-        <div class="gf-home-actions">
-          <a class="gf-home-book" href="work.html#book">Book a 20-minute call</a>
-          <a class="gf-cta-tab" href="professional.html">Watch the films <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
-        </div>
-        <a class="gf-meta gf-home-credit" href="#kingsman">Both Chairs · Kingsman Studio</a>
+      <!-- Opens from the record's spindle hole; scroll-scrub.js drives the circle. -->
+      <div class="scroll-scrub__reel" data-scroll-scrub-reel aria-hidden="true">
+        <picture id="hero-poster">
+          <source media="(max-aspect-ratio: 1/1)" srcset="/assets/film/home-reel-720v-poster.jpg">
+          <img src="/assets/film/home-reel-1600-poster.jpg" alt="" decoding="async">
+        </picture>
+        <video id="hero-video" muted loop playsinline preload="none" hidden></video>
       </div>
+      <div class="scroll-scrub__progress" aria-hidden="true"><span></span></div>
+      <p class="scroll-scrub__hint">Scroll</p>
     </div>
-  </header>
 
-  <!-- ─── 2. services ─── -->
-  <section class="gf-home-services" id="services" aria-labelledby="services-title">
-    <h2 class="gf-display" id="services-title">What I can do for you.</h2>
-    <ul class="gf-home-offers">
-      <li>
-        <h3>Monthly video</h3>
-        <p>One regular shoot, cut into short videos for the month. You stay visible without filming yourself every day.</p>
-        <a class="gf-cta-tab" href="work.html#monthly-video" aria-label="More on monthly video">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
-      </li>
-      <li>
-        <h3>Brand films and photography</h3>
-        <p>One film, launch spot or set of photographs, planned around where it will be used.</p>
-        <a class="gf-cta-tab" href="work.html#brand-films" aria-label="More on brand films and photography">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
-      </li>
-      <li>
-        <h3>Personal brand coaching</h3>
-        <p>For people who film themselves. We audit your page, settle what you talk about, then review and plan together every week.</p>
-        <a class="gf-cta-tab" href="work.html#coaching" aria-label="More on personal brand coaching">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
-      </li>
-    </ul>
+    <div class="scroll-scrub__story">
+      <!-- Band height sets two things at once and they pull against each other.
+           361 frames are mapped across this distance, so it fixes the pixels of
+           scroll per film frame — which decides both how fast the film reads
+           and how long a visitor is held on the animation before reaching the
+           crate.
+
+           History: 340svh was 8.5px/frame, so a natural 90px/s scroll advanced
+           the film only ~10 times a second and the take played at roughly 40%
+           speed — that was the "slow motion" complaint. 200svh fixed the speed
+           but still took about five scroll gestures to clear, which reads as
+           being stuck on the same animation.
+
+           130svh is ~3.2px/frame: ~27 picture updates/s at 90px/s, so the film
+           runs at about 1.14x its native 24fps — brisk rather than slow — and
+           clears in roughly three gestures.
+
+           Floor: .scroll-scrub__chapter-pin is sticky at 100svh, so the copy's
+           travel is this value minus 100. Below ~110svh the headline has
+           essentially no travel and flashes past; do not shorten further
+           without re-thinking the pin.
+
+           Smoothing does not affect the speed — see the SMOOTH note in
+           scroll-scrub.js. Override live with ?track= before changing it.
+           svh, not dvh: see the stage in scroll-scrub.css.
+
+           Now 150svh: the last quarter also carries the circle that opens onto
+           the films, which needs the room. -->
+      <article class="scroll-scrub__chapter" id="the-crate" data-scroll-scrub-band
+               style="min-height: 150svh">
+        <div class="scroll-scrub__chapter-pin">
+          <div class="scroll-scrub__copy">
+            <p class="scroll-scrub__kicker">Film and photography</p>
+            <h1 class="scroll-scrub__title">A collection of things I saw in the dark.</h1>
+            <p class="scroll-scrub__body">
+              Films I make for businesses, and photographs I make for myself.
+              Keep scrolling and I'll put one on.
+            </p>
+            <div class="scroll-scrub__actions">
+              <a class="gf-home-book" href="work.html#book">Book a 20-minute call</a>
+              <a class="gf-cta-tab" href="#crate">Enter the crate <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="scroll-scrub__chapter scroll-scrub__chapter--reel" id="hero" style="min-height: 150svh">
+        <div class="scroll-scrub__chapter-pin">
+          <div class="scroll-scrub__copy">
+            <h2 class="scroll-scrub__title">I make films for businesses.</h2>
+            <p class="scroll-scrub__body">
+              Brand films, monthly video and photographs. I shoot them, grade
+              them and cut them myself.
+            </p>
+            <div class="scroll-scrub__actions">
+              <a class="gf-home-book" href="work.html#book">Book a 20-minute call</a>
+              <a class="gf-cta-tab" href="professional.html">Watch the films <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
 
-  <!-- ─── 3. case studies ───
+  <!-- ─── 2. case studies ───
        id="video" is what the other pages' "Video" link points at. Facts here
        are the ones already published in the LinkedIn case studies. -->
   <section class="gf-home-cases" id="video" aria-labelledby="cases-title">
@@ -207,6 +250,28 @@
     <a class="gf-cta-tab gf-home-all" href="professional.html">See all the films <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
   </section>
 
+  <!-- ─── 3. services ─── -->
+  <section class="gf-home-services" id="services" aria-labelledby="services-title">
+    <h2 class="gf-display" id="services-title">What I can do for you.</h2>
+    <ul class="gf-home-offers">
+      <li>
+        <h3>Monthly video</h3>
+        <p>One regular shoot, cut into short videos for the month. You stay visible without filming yourself every day.</p>
+        <a class="gf-cta-tab" href="work.html#monthly-video" aria-label="More on monthly video">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+      </li>
+      <li>
+        <h3>Brand films and photography</h3>
+        <p>One film, launch spot or set of photographs, planned around where it will be used.</p>
+        <a class="gf-cta-tab" href="work.html#brand-films" aria-label="More on brand films and photography">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+      </li>
+      <li>
+        <h3>Personal brand coaching</h3>
+        <p>For people who film themselves. We audit your page, settle what you talk about, then review and plan together every week.</p>
+        <a class="gf-cta-tab" href="work.html#coaching" aria-label="More on personal brand coaching">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+      </li>
+    </ul>
+  </section>
+
   <!-- ─── 4. the ask ─── -->
   <section class="gf-home-ask" aria-labelledby="ask-title">
     <h2 class="gf-display" id="ask-title">Tell me what you're making.</h2>
@@ -216,82 +281,6 @@
         <a class="gf-home-book gf-home-book--ink" href="work.html#book">Book a 20-minute call</a>
         <a class="gf-cta-tab" href="work.html#write">Or write to me <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
       </div>
-    </div>
-  </section>
-
-  <!-- ─── 6. the personal work: scroll-scrub film ─── -->
-  <section class="scroll-scrub"
-           data-clip="/assets/video/vinyl-desktop-v3.mp4"
-           data-mobile-clip="/assets/video/vinyl-mobile-v3.mp4"
-           data-linger="0"
-           data-smooth="30"
-           data-fps="24"
-           data-frames="361">
-    <div class="scroll-scrub__stage">
-      <div class="scroll-scrub__media" aria-hidden="true">
-        <figure class="scroll-scrub__layer" data-scroll-scrub-layer>
-          <picture class="scroll-scrub__picture">
-            <source media="(max-width: 860px)" srcset="/assets/video/vinyl-mobile-v3-poster.jpg">
-            <img class="scroll-scrub__poster" src="/assets/video/vinyl-desktop-v3-poster.jpg"
-                 alt="" decoding="async" loading="lazy">
-          </picture>
-        </figure>
-      </div>
-      <div class="scroll-scrub__progress" aria-hidden="true"><span></span></div>
-      <p class="scroll-scrub__hint">Scroll</p>
-    </div>
-
-    <div class="scroll-scrub__story">
-      <!-- Band height sets two things at once and they pull against each other.
-           361 frames are mapped across this distance, so it fixes the pixels of
-           scroll per film frame — which decides both how fast the film reads
-           and how long a visitor is held on the animation before reaching the
-           crate.
-
-           History: 340svh was 8.5px/frame, so a natural 90px/s scroll advanced
-           the film only ~10 times a second and the take played at roughly 40%
-           speed — that was the "slow motion" complaint. 200svh fixed the speed
-           but still took about five scroll gestures to clear, which reads as
-           being stuck on the same animation.
-
-           130svh is ~3.2px/frame: ~27 picture updates/s at 90px/s, so the film
-           runs at about 1.14x its native 24fps — brisk rather than slow — and
-           clears in roughly three gestures.
-
-           Floor: .scroll-scrub__chapter-pin is sticky at 100svh, so the copy's
-           travel is this value minus 100. Below ~110svh the headline has
-           essentially no travel and flashes past; do not shorten further
-           without re-thinking the pin.
-
-           Smoothing does not affect the speed — see the SMOOTH note in
-           scroll-scrub.js. Override live with ?track= before changing it.
-           svh, not dvh: see the stage in scroll-scrub.css. -->
-      <article class="scroll-scrub__chapter" id="the-crate" data-scroll-scrub-band
-               style="min-height: 130svh">
-        <div class="scroll-scrub__chapter-pin">
-          <div class="scroll-scrub__copy">
-            <p class="scroll-scrub__kicker">goofieseyes</p>
-            <h2 class="scroll-scrub__title">A collection of things I saw in the dark.</h2>
-            <p class="scroll-scrub__body">
-              Every series I have shot is filed here like a pressing: a circle, a
-              catalogue number, a colour it kept from the place it was taken.
-              Scroll to pull one out.
-            </p>
-            <ul class="scroll-scrub__tags">
-              <li data-gf-pressings>Pressings</li>
-              <li>Photography and motion</li>
-            </ul>
-            <div class="scroll-scrub__actions">
-              <a class="gf-cta-tab" href="#crate">
-                Enter the crate
-                <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none">
-                  <path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -517,9 +506,9 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (navigator.connection && navigator.connection.saveData) return;
 
-    var narrow = window.matchMedia('(max-width: 860px)').matches;
-    var src = narrow ? '/assets/film/home-hero-960.mp4'
-                     : '/assets/film/home-hero-1600.mp4';
+    var tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+    var src = tall ? '/assets/film/home-reel-720v.mp4'
+                   : '/assets/film/home-reel-1600.mp4';
 
     function start() {
       if (!video.src) video.src = src;
@@ -559,7 +548,7 @@
           video.pause();          /* off-screen decode is wasted battery */
         }
       });
-    }, { rootMargin: '200px 0px' });
+    });
 
     io.observe(section);
   }

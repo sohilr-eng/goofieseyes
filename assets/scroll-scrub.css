@@ -80,6 +80,58 @@
   visibility: hidden;
 }
 
+/* The films, seen through a circle that grows out of the record. */
+.scroll-scrub__reel {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ss-bg);
+  clip-path: circle(0 at 50% 50%);
+}
+
+.scroll-scrub__reel img,
+.scroll-scrub__reel video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scroll-scrub__reel [hidden] {
+  display: none;
+}
+
+.scroll-scrub__reel::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(to top, rgba(18, 17, 15, 0.92) 0%, rgba(18, 17, 15, 0.62) 38%, rgba(18, 17, 15, 0) 75%),
+    linear-gradient(to bottom, rgba(18, 17, 15, 0.85), rgba(18, 17, 15, 0) 24%);
+}
+
+.scroll-scrub__chapter--reel .scroll-scrub__chapter-pin {
+  align-items: flex-end;
+}
+
+.scroll-scrub__copy {
+  opacity: var(--ss-copy, 1);
+}
+
+.scroll-scrub__chapter.is-gone .scroll-scrub__copy {
+  pointer-events: none;
+}
+
+.scroll-scrub__chapter--reel .scroll-scrub__copy::before {
+  content: none;
+}
+
+.scroll-scrub__chapter--reel .scroll-scrub__body {
+  color: var(--ss-ink);
+}
+
 .scroll-scrub__progress {
   position: absolute;
   z-index: 5;
@@ -174,6 +226,7 @@
   color: var(--ss-muted);
   font-size: clamp(1rem, 1.35vw, 1.2rem);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .scroll-scrub__tags {
@@ -198,7 +251,8 @@
 .scroll-scrub__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 1rem 1.8rem;
   margin-top: 2rem;
 }
 

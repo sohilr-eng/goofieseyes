@@ -1069,7 +1069,6 @@ body.gf-body {
 /* ============================================================
    landing page: the offer, ahead of the personal work
    ============================================================ */
-.gf-home-hero,
 .gf-home-cases {
   background: var(--gf-ink);
   color: var(--gf-paper);
@@ -1128,78 +1127,8 @@ body.gf-body {
   text-decoration: none;
 }
 
-/* ---------- hero ---------- */
-.gf-home-hero {
-  position: relative;
-  padding-top: calc(var(--gf-nav-h) + 0.8rem);
-}
-
-.gf-home-hero-media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-}
-
-.gf-home-hero-media img,
-.gf-home-hero-media video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gf-home-hero-media [hidden] {
-  display: none;
-}
-
-.gf-home-hero-inner {
-  display: grid;
-  gap: 0.9rem;
-  padding: 1.3rem clamp(1rem, 4vw, 2.6rem) 2.2rem;
-}
-
-.gf-home-kicker {
-  margin: 0;
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  line-height: 1.6;
-  color: rgba(247, 244, 238, 0.72);
-}
-
-.gf-home-hero h1 {
-  margin: 0.6rem 0 0;
-  font-family: var(--gf-serif);
-  font-weight: 400;
-  font-size: clamp(2.7rem, 12vw, 4.4rem);
-  line-height: 0.94;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.gf-home-lede {
-  margin: 0 0 1.1rem;
-  max-width: 40ch;
-  font-size: 1.05rem;
-  line-height: 1.5;
-  color: rgba(247, 244, 238, 0.84);
-}
-
-.gf-home-credit {
-  display: inline-block;
-  margin-top: 1.4rem;
-  font-size: 0.6rem;
-  color: rgba(247, 244, 238, 0.66);
-  text-decoration: none;
-}
-
-.gf-home-credit:hover {
-  color: var(--gf-paper);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-
 @media (max-width: 799px) {
-  .gf-home-hero .gf-home-book,
+  .scroll-scrub .gf-home-book,
   .gf-home-ask .gf-home-book {
     width: 100%;
   }
@@ -1208,67 +1137,6 @@ body.gf-body {
 @media (min-width: 800px) {
   .gf-home-call {
     display: none;
-  }
-
-  /* The film is hung from the top edge at its own ratio and melts into ink, so
-     the men sit above the headline instead of under it. The height follows the
-     film's width on tall windows, which would otherwise be mostly black. */
-  .gf-home-hero {
-    display: flex;
-    align-items: flex-end;
-    min-height: min(100svh, calc(49vw + 14rem));
-    padding-top: 0;
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .gf-home-hero-media {
-    position: absolute;
-    z-index: -1;
-    top: -7vw;
-    right: 0;
-    left: 0;
-    aspect-ratio: 16 / 9;
-  }
-
-  .gf-home-hero-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(to bottom, rgba(18, 17, 15, 0.88) 12%, rgba(18, 17, 15, 0) 36%),
-      linear-gradient(to top, var(--gf-ink) 1%, rgba(18, 17, 15, 0.55) 13%, rgba(18, 17, 15, 0) 34%);
-  }
-
-  .gf-home-hero-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 27rem);
-    align-items: end;
-    gap: clamp(2rem, 5vw, 5rem);
-    width: 100%;
-    padding-top: 0;
-    padding-bottom: clamp(1.8rem, 3vw, 2.6rem);
-  }
-
-  .gf-home-kicker {
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-  }
-
-  .gf-home-hero h1 {
-    margin-top: 1rem;
-    font-size: clamp(3.2rem, 5.7vw, 6.4rem);
-  }
-
-  .gf-home-credit {
-    margin-top: 1.2rem;
-  }
-}
-
-/* A short, wide window puts the copy over the men; darken under it. */
-@media (min-width: 800px) and (min-aspect-ratio: 17/10) {
-  .gf-home-hero-inner {
-    padding-top: 9rem;
-    background: linear-gradient(to top, var(--gf-ink) 0%, rgba(18, 17, 15, 0.82) 55%, rgba(18, 17, 15, 0) 100%);
   }
 }
 
