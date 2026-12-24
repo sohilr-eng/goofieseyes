@@ -208,6 +208,7 @@
             <option value="monthly">Monthly video</option>
             <option value="film">Brand or launch film</option>
             <option value="photo">Photography</option>
+            <option value="wedding">A wedding</option>
             <option value="space">A space or shop</option>
             <option value="coaching">Personal brand coaching</option>
             <option value="other">Something else</option>
@@ -403,6 +404,7 @@ var CAL_LINK = 'goofieseyes/intro';
     coaching: { label: 'Personal brand coaching', kind: 'other' },
     film: { label: 'Brand or launch film', kind: 'motion' },
     photo: { label: 'Photography', kind: 'commission' },
+    wedding: { label: 'A wedding', kind: 'commission' },
     space: { label: 'A space or shop', kind: 'motion' },
     other: { label: 'Something else', kind: 'other' }
   };
@@ -413,6 +415,10 @@ var CAL_LINK = 'goofieseyes/intro';
     var label = document.getElementById('work-submit-label');
     var thanks = document.getElementById('work-thanks');
     if (!form) return;
+
+    /* weddings.html links here with ?project=wedding */
+    var asked = new URLSearchParams(window.location.search).get('project');
+    if (Object.prototype.hasOwnProperty.call(PROJECTS, asked)) form.elements.project.value = asked;
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
