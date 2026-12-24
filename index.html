@@ -136,8 +136,8 @@
       <!-- Opens from the record's spindle hole; scroll-scrub.js drives the circle. -->
       <div class="scroll-scrub__reel" data-scroll-scrub-reel aria-hidden="true">
         <picture id="hero-poster">
-          <source media="(max-aspect-ratio: 1/1)" srcset="/assets/film/home-reel-720v-poster.jpg">
-          <img src="/assets/film/home-reel-1600-poster.jpg" alt="" decoding="async">
+          <source media="(max-aspect-ratio: 1/1)" srcset="/assets/film/home-nova-720v-poster.jpg">
+          <img src="/assets/film/home-nova-1600-poster.jpg" alt="" decoding="async">
         </picture>
         <video id="hero-video" muted loop playsinline preload="none" hidden></video>
       </div>
@@ -513,8 +513,8 @@
     if (navigator.connection && navigator.connection.saveData) return;
 
     var tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-    var src = tall ? '/assets/film/home-reel-720v.mp4'
-                   : '/assets/film/home-reel-1600.mp4';
+    var src = tall ? '/assets/film/home-nova-720v.mp4'
+                   : '/assets/film/home-nova-1600.mp4';
 
     function start() {
       if (!video.src) video.src = src;
