@@ -280,20 +280,20 @@
       </div>
     </article>
     <div class="gf-home-case-grid">
-      <article class="gf-home-case gf-home-case--wide" id="kingsman">
-        <a class="gf-home-still" href="professional.html#film-04" aria-label="Watch Both Chairs">
-          <img src="/assets/film/film-04-poster.jpg" width="1920" height="1080" loading="lazy" decoding="async"
-               alt="The same man in two barber chairs, back to back under a basketball hoop">
+      <article class="gf-home-case gf-home-case--wide" id="kevin">
+        <a class="gf-home-still gf-home-feed" href="work.html#monthly-video" aria-label="See how monthly videos work">
+          <span><img src="/assets/film/kevin-a.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Kevin laughing as he turns from his station"><video data-clip="/assets/film/kevin-a.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+          <span><img src="/assets/film/kevin-b.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Kevin leaning in to check his work"><video data-clip="/assets/film/kevin-b.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+          <span><img src="/assets/film/kevin-c.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Kevin's hands holding a comb and scissors"><video data-clip="/assets/film/kevin-c.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
         </a>
         <div class="gf-home-case-body">
           <div>
-            <p class="gf-meta">Kingsman Studio · barbershop</p>
-            <h3>Then two barber chairs on a basketball court.</h3>
-            <p>Three films for one barbershop. The other two stay inside, on the shop floor.</p>
+            <p class="gf-meta">Kevin · personal brand</p>
+            <h3>Kevin cuts hair. The videos are about Kevin.</h3>
+            <p>He jokes, he teaches, he explains every cut. I film that and build his videos around it.</p>
           </div>
           <ul class="gf-home-films gf-meta">
-            <li><a href="professional.html#film-01"><span>Fade Into a Smile</span><span>1:11</span></a></li>
-            <li><a href="professional.html#film-03"><span>Social Cut</span><span>0:36</span></a></li>
+            <li><a href="work.html#monthly-video"><span>Monthly videos</span><span>How it works</span></a></li>
             <li><a href="professional.html#film-04"><span>Both Chairs</span><span>0:31</span></a></li>
           </ul>
         </div>
@@ -331,7 +331,7 @@
       </li>
       <li>
         <a class="gf-pick-row" href="work.html#monthly-video">
-          <span class="gf-pick-film" aria-hidden="true"><img src="/assets/film/pick-monthly.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><video data-clip="/assets/film/pick-monthly.mp4" muted loop playsinline preload="none" tabindex="-1"></video></span>
+          <span class="gf-pick-film" aria-hidden="true"><img src="/assets/film/pick-kevin.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><video data-clip="/assets/film/pick-kevin.mp4" muted loop playsinline preload="none" tabindex="-1"></video></span>
           <span class="gf-pick-name">Monthly videos</span>
           <span class="gf-pick-line">One shoot. Eight videos. I direct it all. <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></span>
         </a>
@@ -571,6 +571,26 @@
   /* ---------- what do you need ----------
      With a mouse, the name being pointed at fills the section with its film.
      Without one, each name is a tile that plays while it is on screen. */
+  /* the three small loops in Kevin's piece play while they're on screen */
+  function initFeed() {
+    var feed = document.querySelector('.gf-home-feed');
+    if (!feed || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      (navigator.connection && navigator.connection.saveData)) return;
+    var clips = [].slice.call(feed.querySelectorAll('video'));
+    new IntersectionObserver(function (entries) {
+      var on = entries[entries.length - 1].isIntersecting;
+      clips.forEach(function (v) {
+        if (!on) { v.pause(); return; }
+        if (!v.src) {
+          v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true });
+          v.src = v.dataset.clip;
+        }
+        v.play().catch(function () { /* the still stands in */ });
+      });
+    }, { threshold: 0.25 }).observe(feed);
+  }
+
   function initPick() {
     var section = document.getElementById('services');
     var rows = [].slice.call(section.querySelectorAll('.gf-pick-row'));
@@ -757,6 +777,7 @@
 
     initHero();
     initPick();
+    initFeed();
     initForm();
   }
 

@@ -1338,3 +1338,11 @@ body.gf-body {
   .gf-home-case--full img { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 70%; }
   .gf-home-case--full .gf-home-case-body { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 2.5rem; }
 }
+
+/* Kevin: three upright clips side by side, like a feed */
+.gf-home-feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.gf-home-feed span { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; }
+.gf-home-feed img,
+.gf-home-feed video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gf-home-feed video { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.gf-home-feed video.is-on { opacity: 1; }
