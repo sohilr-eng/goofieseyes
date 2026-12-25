@@ -1326,9 +1326,6 @@ body.gf-body {
   .is-on > .gf-pick-name { transform: translateX(.12em); }
 }
 @media (prefers-reduced-motion: reduce) { .gf-pick * { transition: none !important; } }
-@media (min-width: 640px) and (max-width: 899px), (hover: none) and (min-width: 640px) {
-  .gf-pick li:first-child { grid-column: 1 / -1; }
-}
 
 /* The film that leads the homepage's films, across the full width. */
 .gf-home-case--full { margin: clamp(2.2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 7rem); }

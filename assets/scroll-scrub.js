@@ -340,7 +340,7 @@
 
     function openReel(p) {
       if (!reel) return;
-      var q = reduceMotion ? (p > 0.85 ? 1 : 0) : clamp((p - HOLE[0][0]) / (1 - HOLE[0][0]));
+      var q = reduceMotion ? (p > 0.5 ? 1 : 0) : clamp((p - HOLE[0][0]) / (1 - HOLE[0][0]));
       if (q === lastReveal) return;
       lastReveal = q;
 
@@ -363,7 +363,7 @@
           x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
       }
       if (reelChapter) {
-        reelChapter.style.setProperty('--ss-copy', String(clamp((q - 0.78) / 0.2)));
+        reelChapter.style.setProperty('--ss-copy', String(reduceMotion ? 1 : clamp((q - 0.78) / 0.2)));
       }
     }
 
