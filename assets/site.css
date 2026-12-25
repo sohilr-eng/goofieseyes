@@ -1341,3 +1341,20 @@ body.gf-body {
 .gf-home-feed video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .gf-home-feed video { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .gf-home-feed video.is-on { opacity: 1; }
+
+/* Weddings: same section, but its own way in, apart from the business offers */
+.gf-pick-apart { margin-top: 2.6rem; }
+.gf-pick-for { position: relative; z-index: 2; margin: 0 0 1rem; padding-top: 1rem; border-top: 1px solid rgba(247, 244, 238, .35); font-family: var(--gf-mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+@media (min-width: 640px) and (max-width: 899px), (hover: none) and (min-width: 640px) {
+  .gf-pick li:first-child { grid-column: 1 / -1; }
+  .gf-pick-row--apart { min-height: 30vw; }
+}
+@media (hover: hover) and (min-width: 900px) {
+  .gf-pick ul { margin-top: auto; }
+  .gf-pick-apart { margin-top: clamp(1rem, 3.5svh, 2.2rem); }
+  .gf-pick-for { margin-bottom: .2rem; padding-top: .9rem; }
+  .gf-pick-row--apart { width: fit-content; }
+  .gf-pick-row--apart .gf-pick-name { font-size: clamp(2.4rem, min(4.4vw, 8svh), 4.4rem); opacity: .85; }
+  .gf-pick-row--apart .gf-pick-line { opacity: 1; }
+  .is-on.gf-pick-row--apart > .gf-pick-name { opacity: 1; transform: none; }
+}
