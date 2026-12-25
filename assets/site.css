@@ -1326,8 +1326,6 @@ body.gf-body {
   .is-on > .gf-pick-name { transform: translateX(.12em); }
 }
 @media (prefers-reduced-motion: reduce) { .gf-pick * { transition: none !important; } }
-.gf-pick-also { position: relative; z-index: 2; margin: 1.8rem 0 0; font-size: 1.05rem; color: rgba(247, 244, 238, .8); }
-.gf-pick-also a { color: var(--gf-paper); text-underline-offset: .25em; }
 @media (min-width: 640px) and (max-width: 899px), (hover: none) and (min-width: 640px) {
   .gf-pick li:first-child { grid-column: 1 / -1; }
 }
