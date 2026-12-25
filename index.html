@@ -253,29 +253,38 @@
   </section>
 
   <!-- ─── 3. services ─── -->
-  <section class="gf-home-services" id="services" aria-labelledby="services-title">
-    <h2 class="gf-display" id="services-title">What I can do for you.</h2>
-    <ul class="gf-home-offers">
+  <section class="gf-pick" id="services" aria-labelledby="services-title">
+    <h2 id="services-title">What do you need?</h2>
+    <ul>
       <li>
-        <h3>Monthly video</h3>
-        <p>One regular shoot, cut into short videos for the month. You stay visible without filming yourself every day.</p>
-        <a class="gf-cta-tab" href="work.html#monthly-video" aria-label="More on monthly video">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+        <a class="gf-pick-row" href="work.html#brand-films">
+          <span class="gf-pick-film" aria-hidden="true"><img src="/assets/film/pick-brand.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><video data-clip="/assets/film/pick-brand.mp4" muted loop playsinline preload="none" tabindex="-1"></video></span>
+          <span class="gf-pick-name">Brand films</span>
+          <span class="gf-pick-line">One film that says who you are. <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></span>
+        </a>
       </li>
       <li>
-        <h3>Brand films and photography</h3>
-        <p>One film, launch spot or set of photographs, planned around where it will be used.</p>
-        <a class="gf-cta-tab" href="work.html#brand-films" aria-label="More on brand films and photography">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+        <a class="gf-pick-row" href="work.html#monthly-video">
+          <span class="gf-pick-film" aria-hidden="true"><img src="/assets/film/pick-monthly.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><video data-clip="/assets/film/pick-monthly.mp4" muted loop playsinline preload="none" tabindex="-1"></video></span>
+          <span class="gf-pick-name">Monthly videos</span>
+          <span class="gf-pick-line">One shoot. A month of posts. <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></span>
+        </a>
       </li>
       <li>
-        <h3>Personal brand coaching</h3>
-        <p>For people who film themselves. We audit your page, settle what you talk about, then review and plan together every week.</p>
-        <a class="gf-cta-tab" href="work.html#coaching" aria-label="More on personal brand coaching">What you get <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></a>
+        <a class="gf-pick-row" href="work.html#coaching">
+          <span class="gf-pick-film" aria-hidden="true"><img src="/assets/film/pick-personal.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><video data-clip="/assets/film/pick-personal.mp4" muted loop playsinline preload="none" tabindex="-1"></video></span>
+          <span class="gf-pick-name">Your personal brand</span>
+          <span class="gf-pick-line">You on camera. Me behind you. <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="gf-pick-row" href="weddings.html">
+          <span class="gf-pick-film" aria-hidden="true"><img src="/assets/film/pick-wedding.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><video data-clip="/assets/film/pick-wedding.mp4" muted loop playsinline preload="none" tabindex="-1"></video></span>
+          <span class="gf-pick-name">Weddings</span>
+          <span class="gf-pick-line">The home movie of your day. <svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12" fill="none"><path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="1"/></svg></span>
+        </a>
       </li>
     </ul>
-    <a class="gf-home-wedding" href="weddings.html">
-      <img src="/assets/wedding/dip.jpg" alt="A groom dipping his bride into a kiss while guests clap" width="720" height="544" loading="lazy" decoding="async">
-      <span>Or are you getting married?</span>
-    </a>
   </section>
 
   <!-- ─── 4. the ask ─── -->
@@ -499,6 +508,51 @@
     section.hidden = false;
   }
 
+  /* ---------- what do you need ----------
+     With a mouse, the name being pointed at fills the section with its film.
+     Without one, each name is a tile that plays while it is on screen. */
+  function initPick() {
+    var section = document.getElementById('services');
+    var rows = [].slice.call(section.querySelectorAll('.gf-pick-row'));
+    var stage = window.matchMedia('(hover: hover) and (min-width: 900px)');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      Boolean(navigator.connection && navigator.connection.saveData);
+    var seen = false;
+
+    function run(row, on) {
+      var v = row.querySelector('video');
+      if (still) return;
+      if (!on) { v.pause(); return; }
+      if (!v.src) {
+        v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true });
+        v.src = v.dataset.clip;
+      }
+      v.play().catch(function () { /* the still stands in */ });
+    }
+    function pick(row) {
+      rows.forEach(function (r) {
+        r.classList.toggle('is-on', r === row);
+        if (stage.matches) run(r, r === row && seen);
+      });
+    }
+    rows.forEach(function (row) {
+      row.addEventListener('pointerenter', function () { pick(row); });
+      row.addEventListener('focus', function () { pick(row); });
+    });
+    pick(rows[0]);
+
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      seen = entries[entries.length - 1].isIntersecting;
+      if (stage.matches) pick(section.querySelector('.gf-pick-row.is-on') || rows[0]);
+    }, { threshold: 0.15 }).observe(section);
+    var tiles = new IntersectionObserver(function (entries) {
+      if (stage.matches) return;
+      entries.forEach(function (e) { run(e.target, e.isIntersecting); });
+    }, { threshold: 0.4 });
+    rows.forEach(function (row) { tiles.observe(row); });
+  }
+
   /* ---------- the hero clip ----------
      Decorative, so nothing is fetched under reduced motion or data saver. The
      poster stands until the clip is genuinely running. The <video> carries no
@@ -642,6 +696,7 @@
       });
 
     initHero();
+    initPick();
     initForm();
   }
 

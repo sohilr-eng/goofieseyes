@@ -1141,65 +1141,15 @@ body.gf-body {
 }
 
 /* ---------- services ---------- */
-.gf-home-services,
 .gf-home-ask {
   background: var(--gf-paper);
   padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 4vw, 2.6rem);
 }
 
-.gf-home-services > h2,
 .gf-home-cases > h2,
 .gf-home-ask > h2 {
   margin: 0;
   font-size: clamp(2.6rem, 6vw, 5rem);
-}
-
-.gf-home-offers {
-  margin: clamp(2.2rem, 5vw, 4rem) 0 0;
-  padding: 0;
-  list-style: none;
-  border-bottom: 1px solid var(--gf-ink);
-}
-
-.gf-home-offers li {
-  display: grid;
-  gap: 0.9rem;
-  justify-items: start;
-  padding: 1.6rem 0 1.8rem;
-  border-top: 1px solid var(--gf-ink);
-}
-
-.gf-home-offers h3 {
-  margin: 0;
-  font-family: var(--gf-serif);
-  font-weight: 400;
-  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
-  line-height: 1;
-}
-
-.gf-home-offers p {
-  margin: 0;
-  max-width: 46ch;
-  font-size: 1.08rem;
-  line-height: 1.5;
-  color: var(--gf-ink-soft);
-}
-
-.gf-home-offers .gf-cta-tab {
-  margin-top: 0.4rem;
-}
-
-@media (min-width: 900px) {
-  .gf-home-offers li {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 2.5rem;
-    padding: 2rem 0 2.2rem;
-  }
-
-  .gf-home-offers .gf-cta-tab {
-    margin-top: 0;
-  }
 }
 
 /* ---------- case studies ---------- */
@@ -1342,9 +1292,37 @@ body.gf-body {
   }
 }
 
-/* The way through to the wedding page, under the business offers. */
-.gf-home-wedding { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.2rem); width: fit-content; margin-top: clamp(3rem, 6vw, 5rem); color: inherit; text-decoration: none; }
-.gf-home-wedding img { width: clamp(8rem, 18vw, 15rem); height: auto; border-radius: .7rem; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-.gf-home-wedding span { font-family: var(--gf-serif); font-size: clamp(1.8rem, 4vw, 3.6rem); line-height: 1; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
-.gf-home-wedding:hover img { transform: rotate(-3deg) scale(1.04); }
-@media (prefers-reduced-motion: reduce) { .gf-home-wedding img { transition: none; } }
+
+/* What do you need? Four names; the one being pointed at fills the section
+   with its film. Without a mouse, each name is a film tile of its own. */
+.gf-pick { position: relative; overflow: hidden; background: #0d0c0b; color: var(--gf-paper); padding: 6.2rem clamp(1rem, 4vw, 2.6rem) clamp(1rem, 4vw, 2.6rem); }
+.gf-pick h2 { position: relative; z-index: 2; margin: 0 0 1.6rem; font: 400 clamp(1.7rem, 2.6vw, 2.3rem)/1.1 var(--gf-serif); }
+.gf-pick ul { display: grid; gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.gf-pick-row { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 62vw; padding: 1.2rem; overflow: hidden; border-radius: .9rem; color: inherit; text-decoration: none; }
+.gf-pick-film, .gf-pick-film img, .gf-pick-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gf-pick-film video { opacity: 0; }
+.gf-pick-film video.is-on { opacity: 1; }
+.gf-pick-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 12, 11, .82), rgba(13, 12, 11, .1) 70%); }
+.gf-pick-name, .gf-pick-line { position: relative; z-index: 2; }
+.gf-pick-name { font-family: var(--gf-serif); font-size: clamp(2.5rem, 11vw, 4.6rem); line-height: .95; letter-spacing: -.015em; }
+.gf-pick-line { display: inline-flex; align-items: center; gap: .8rem; margin-top: .6rem; font-size: 1.05rem; }
+.gf-pick-row:focus-visible { outline: 2px solid var(--gf-paper); outline-offset: 4px; }
+
+@media (min-width: 640px) and (max-width: 899px), (hover: none) and (min-width: 640px) {
+  .gf-pick ul { grid-template-columns: 1fr 1fr; }
+  .gf-pick-row { min-height: 40vw; }
+  .gf-pick-name { font-size: clamp(2.5rem, 5.4vw, 4.6rem); }
+}
+@media (hover: hover) and (min-width: 900px) {
+  .gf-pick { display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; }
+  .gf-pick ul { display: block; }
+  .gf-pick li { width: fit-content; }
+  .gf-pick-row { position: static; flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 1.8rem; min-height: 0; padding: .1em 0; overflow: visible; border-radius: 0; }
+  .gf-pick-name { font-size: clamp(4rem, min(8.6vw, 16svh), 9rem); opacity: .5; transition: opacity .3s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .gf-pick-line { margin: 0; white-space: nowrap; opacity: 0; transition: opacity .3s; }
+  .gf-pick-film { opacity: 0; pointer-events: none; transition: opacity .6s; }
+  .gf-pick-film::after { background: linear-gradient(to right, rgba(13, 12, 11, .72), rgba(13, 12, 11, .12) 75%), linear-gradient(to top, rgba(13, 12, 11, .5), transparent 50%), linear-gradient(to bottom, rgba(13, 12, 11, .8), rgba(13, 12, 11, .55) 9%, transparent 32%); }
+  .is-on > .gf-pick-film, .is-on > .gf-pick-name, .is-on > .gf-pick-line { opacity: 1; }
+  .is-on > .gf-pick-name { transform: translateX(.12em); }
+}
+@media (prefers-reduced-motion: reduce) { .gf-pick * { transition: none !important; } }
