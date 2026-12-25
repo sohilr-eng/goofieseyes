@@ -4,6 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Journal | GoofiesEyes</title>
+  <meta name="description" id="description" content="Notes from behind the camera by goofieseyes." />
   <meta name="robots" content="index, follow" />
   <!-- Query-driven page: the index is the canonical home for entries. -->
   <link rel="canonical" id="canonical" href="https://goofieseyes.com/journal.html" />
@@ -134,7 +135,9 @@
         var post = (data.posts || []).find(function (p) { return p.slug === slug; });
         if (!post) { error.hidden = false; return; }
 
-        document.title = post.title + ' | GoofiesEyes Journal';
+        document.title = post.title + ' | goofieseyes journal';
+        var first = String(post.body || '').split(/\n+/).filter(Boolean)[0] || '';
+        if (first) document.getElementById('description').content = first.slice(0, 155);
         document.getElementById('canonical').href =
           'https://goofieseyes.com/journal-post.html?slug=' + encodeURIComponent(post.slug);
 

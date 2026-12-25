@@ -1272,30 +1272,24 @@
 }
 
 .gf-work-service .gf-cta-tab {
-  margin-top: 1.4rem;
+  justify-self: start;
 }
 
-.gf-work-service h4 {
-  margin: 0 0 0.6rem;
-  font-weight: 500;
-  font-size: 1rem;
-}
-
-.gf-work-service ul {
+.gf-work-also {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--gf-ink);
+  color: var(--gf-ink-soft);
 }
 
-.gf-work-service li {
-  padding: 0.6rem 0;
-  border-top: 1px solid var(--gf-line);
-  line-height: 1.45;
+.gf-work-also a {
+  color: var(--gf-ink);
 }
 
 @media (min-width: 900px) {
   .gf-work-service {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+    align-items: start;
     gap: clamp(2rem, 4vw, 3.5rem);
   }
 }

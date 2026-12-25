@@ -1293,7 +1293,7 @@ body.gf-body {
 }
 
 
-/* What do you need? Four names; the one being pointed at fills the section
+/* What do you need? Three names; the one being pointed at fills the section
    with its film. Without a mouse, each name is a film tile of its own. */
 .gf-pick { position: relative; overflow: hidden; background: #0d0c0b; color: var(--gf-paper); padding: 6.2rem clamp(1rem, 4vw, 2.6rem) clamp(1rem, 4vw, 2.6rem); }
 .gf-pick h2 { position: relative; z-index: 2; margin: 0 0 1.6rem; font: 400 clamp(1.7rem, 2.6vw, 2.3rem)/1.1 var(--gf-serif); }
@@ -1326,3 +1326,15 @@ body.gf-body {
   .is-on > .gf-pick-name { transform: translateX(.12em); }
 }
 @media (prefers-reduced-motion: reduce) { .gf-pick * { transition: none !important; } }
+.gf-pick-also { position: relative; z-index: 2; margin: 1.8rem 0 0; font-size: 1.05rem; color: rgba(247, 244, 238, .8); }
+.gf-pick-also a { color: var(--gf-paper); text-underline-offset: .25em; }
+@media (min-width: 640px) and (max-width: 899px), (hover: none) and (min-width: 640px) {
+  .gf-pick li:first-child { grid-column: 1 / -1; }
+}
+
+/* The film that leads the homepage's films, across the full width. */
+.gf-home-case--full { margin: clamp(2.2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 7rem); }
+@media (min-width: 900px) {
+  .gf-home-case--full img { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 70%; }
+  .gf-home-case--full .gf-home-case-body { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 2.5rem; }
+}

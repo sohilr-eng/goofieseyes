@@ -4,6 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Collection | GoofiesEyes</title>
+  <meta name="description" id="description" content="A collection of photographs by goofieseyes." />
   <meta name="robots" content="index, follow" />
   <!-- Query-driven page: href is set to the resolved ?slug= URL once the collection loads. -->
   <link rel="canonical" id="canonical" href="https://goofieseyes.com/portfolios.html" />
@@ -194,7 +195,9 @@
         var album = albums[i];
         var next = albums[(i + 1) % albums.length];
 
-        document.title = album.title + ' | GoofiesEyes';
+        document.title = album.title + ' photographs | goofieseyes';
+        document.getElementById('description').content =
+          album.note || album.title + ', a collection of photographs by goofieseyes.';
         document.getElementById('canonical').href =
           'https://goofieseyes.com/collection.html?slug=' + encodeURIComponent(album.slug);
 

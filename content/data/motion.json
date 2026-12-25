@@ -15,11 +15,12 @@
       "sources": {
         "hd": "/assets/film/film-01-1080.mp4",
         "sd": "/assets/film/film-01-720.mp4"
-      }
+      },
+      "published": "2026-08-21"
     },
     {
       "slug": "film-02",
-      "title": "Protecting Me",
+      "title": "Projecting Me",
       "client": "Self-initiated",
       "format": "Narrative short",
       "runtime": "0:33",
@@ -31,7 +32,8 @@
       "sources": {
         "hd": "/assets/film/film-02-1080.mp4",
         "sd": "/assets/film/film-02-720.mp4"
-      }
+      },
+      "published": "2026-08-21"
     },
     {
       "slug": "film-03",
@@ -47,7 +49,8 @@
       "sources": {
         "hd": "/assets/film/film-03-1080.mp4",
         "sd": "/assets/film/film-03-720.mp4"
-      }
+      },
+      "published": "2026-08-21"
     },
     {
       "slug": "film-04",
@@ -63,7 +66,8 @@
       "sources": {
         "hd": "/assets/film/film-04-1080.mp4",
         "sd": "/assets/film/film-04-720.mp4"
-      }
+      },
+      "published": "2026-09-09"
     },
     {
       "slug": "film-05",
@@ -79,7 +83,8 @@
       "sources": {
         "hd": "/assets/film/film-05-1080.mp4",
         "sd": "/assets/film/film-05-720.mp4"
-      }
+      },
+      "published": "2026-09-22"
     },
     {
       "slug": "man-or-muppet",
@@ -96,7 +101,8 @@
       "sources": {
         "hd": "/assets/film/muppet-1080.mp4",
         "sd": "/assets/film/muppet-720.mp4"
-      }
+      },
+      "published": "2026-12-24"
     },
     {
       "slug": "nyfw",
@@ -113,7 +119,8 @@
       "sources": {
         "hd": "/assets/film/nyfw-1080.mp4",
         "sd": "/assets/film/nyfw-720.mp4"
-      }
+      },
+      "published": "2026-10-23"
     }
   ]
 }

@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Portfolio — commissioned film and photography | GoofiesEyes</title>
-  <meta name="description" content="The professional portfolio of GoofiesEyes: commissioned brand films, vertical social spots and narrative shorts, alongside selected photography. Available for film and stills work." />
+  <title>Brand films and photography portfolio | goofieseyes</title>
+  <meta name="description" content="Brand films, fashion, short stories and photographs, directed and shot between New Jersey, New York and Trinidad and Tobago." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://goofieseyes.com/professional.html" />
 
-  <meta property="og:title" content="Portfolio — commissioned film and photography | GoofiesEyes" />
-  <meta property="og:description" content="Commissioned brand films, vertical social spots and narrative shorts, alongside selected photography." />
+  <meta property="og:title" content="Brand films and photography portfolio | goofieseyes" />
+  <meta property="og:description" content="Brand films, fashion, short stories and photographs, directed and shot between New Jersey, New York and Trinidad and Tobago." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://goofieseyes.com/professional.html" />
-  <meta property="og:site_name" content="GoofiesEyes" />
-  <meta property="og:image" content="https://goofieseyes.com/assets/film/film-01-poster.jpg" />
-  <meta property="og:image:width" content="1920" />
-  <meta property="og:image:height" content="1080" />
-  <meta property="og:image:alt" content="A frame from a GoofiesEyes barbershop brand film" />
+  <meta property="og:site_name" content="goofieseyes" />
+  <meta property="og:image" content="https://goofieseyes.com/assets/film/projecting-me-wide.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="A woman sitting between two tall mirrors on an empty beach" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://goofieseyes.com/assets/film/film-01-poster.jpg" />
-  <meta name="twitter:title" content="Portfolio — commissioned film and photography | GoofiesEyes" />
-  <meta name="twitter:description" content="Commissioned brand films, vertical social spots and narrative shorts, alongside selected photography." />
+  <meta name="twitter:image" content="https://goofieseyes.com/assets/film/projecting-me-wide.jpg" />
+  <meta name="twitter:title" content="Brand films and photography portfolio | goofieseyes" />
+  <meta name="twitter:description" content="Brand films, fashion, short stories and photographs, directed and shot between New Jersey, New York and Trinidad and Tobago." />
 
   <script type="application/ld+json" id="pro-ld">
   {
@@ -100,7 +100,7 @@
         </div>
         <div>
           <dt>Based</dt>
-          <dd>Trinidad and Tobago · New York City</dd>
+          <dd>New Jersey · New York City · Trinidad and Tobago</dd>
         </div>
       </dl>
     </div>
@@ -417,7 +417,7 @@
           description: p.blurb || '',
           thumbnailUrl: 'https://goofieseyes.com' + p.poster,
           contentUrl: 'https://goofieseyes.com' + p.sources.hd,
-          uploadDate: (p.year || '2026') + '-01-01'
+          uploadDate: p.published || undefined
         };
       });
       ld.textContent = JSON.stringify(data, null, 2);
