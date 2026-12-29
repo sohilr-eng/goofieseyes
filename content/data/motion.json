@@ -16,7 +16,13 @@
         "hd": "/assets/film/film-01-1080.mp4",
         "sd": "/assets/film/film-01-720.mp4"
       },
-      "published": "2026-08-21"
+      "published": "2026-08-21",
+      "page": "fade-into-a-smile",
+      "searchTitle": "Barbershop brand film",
+      "services": [
+        "brand-films"
+      ],
+      "story": "Keep an eye on his face."
     },
     {
       "slug": "film-02",
@@ -33,7 +39,14 @@
         "hd": "/assets/film/film-02-1080.mp4",
         "sd": "/assets/film/film-02-720.mp4"
       },
-      "published": "2026-08-21"
+      "published": "2026-08-21",
+      "page": "projecting-me",
+      "searchTitle": "Short film with mirrors on a beach",
+      "story": "It started with how I wanted it to feel. Then came the script, the storyboard and the colours. Then the beach.\n\nThe idea, the writing and the production are mine.",
+      "services": [
+        "brand-films",
+        "creative-direction"
+      ]
     },
     {
       "slug": "film-03",
@@ -50,7 +63,12 @@
         "hd": "/assets/film/film-03-1080.mp4",
         "sd": "/assets/film/film-03-720.mp4"
       },
-      "published": "2026-08-21"
+      "published": "2026-08-21",
+      "page": "social-cut",
+      "searchTitle": "Vertical video for a barbershop",
+      "services": [
+        "monthly-videos"
+      ]
     },
     {
       "slug": "film-04",
@@ -67,7 +85,13 @@
         "hd": "/assets/film/film-04-1080.mp4",
         "sd": "/assets/film/film-04-720.mp4"
       },
-      "published": "2026-09-09"
+      "published": "2026-09-09",
+      "page": "both-chairs",
+      "searchTitle": "Barbershop film on a basketball court",
+      "story": "One of three films for the same barbershop. The other two never leave the building.",
+      "services": [
+        "brand-films"
+      ]
     },
     {
       "slug": "film-05",
@@ -84,7 +108,13 @@
         "hd": "/assets/film/film-05-1080.mp4",
         "sd": "/assets/film/film-05-720.mp4"
       },
-      "published": "2026-09-22"
+      "published": "2026-09-22",
+      "page": "close-by-design",
+      "searchTitle": "Brand identity film for a barber",
+      "story": "Stay for the laugh near the end.",
+      "services": [
+        "brand-films"
+      ]
     },
     {
       "slug": "man-or-muppet",
@@ -120,7 +150,10 @@
         "hd": "/assets/film/nyfw-1080.mp4",
         "sd": "/assets/film/nyfw-720.mp4"
       },
-      "published": "2026-10-23"
+      "published": "2026-10-23",
+      "page": "new-york-fashion-week",
+      "searchTitle": "Fashion film",
+      "services": []
     }
   ]
 }

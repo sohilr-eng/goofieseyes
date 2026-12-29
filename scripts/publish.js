@@ -1,7 +1,7 @@
 /**
  * publish.js
  * Usage: node scripts/publish.js
- * Runs: git add . && git commit -m "content update [ISO timestamp]" && git push
+ * Runs: node scripts/build-pages.js && git add . && git commit -m "content update [ISO timestamp]" && git push
  * Streams all output to stdout. Exits with code 1 on failure.
  */
 
@@ -55,6 +55,9 @@ async function publish() {
   console.log(`[publish] Repo root: ${repoRoot}\n`);
 
   try {
+    console.log('[publish] Running: node scripts/build-pages.js');
+    await runCommand('node', ['scripts/build-pages.js'], repoRoot);
+
     console.log('[publish] Running: git add .');
     await runCommand('git', ['add', '.'], repoRoot);
 

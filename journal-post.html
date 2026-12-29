@@ -1,174 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-gf-spin="full">
+<html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Journal | GoofiesEyes</title>
-  <meta name="description" id="description" content="Notes from behind the camera by goofieseyes." />
-  <meta name="robots" content="index, follow" />
-  <!-- Query-driven page: the index is the canonical home for entries. -->
+  <title>Journal | goofieseyes</title>
   <link rel="canonical" id="canonical" href="https://goofieseyes.com/journal.html" />
-
-  <meta property="og:title" content="Journal | GoofiesEyes" />
-  <meta property="og:description" content="Notes from behind the camera." />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="GoofiesEyes" />
-  <meta property="og:image" content="https://goofieseyes.com/assets/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A shelf of records, each one a GoofiesEyes photography collection" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://goofieseyes.com/assets/og-image.jpg" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/pages.css">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <script defer src="/assets/site.js"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Journal posts have their own pages now (journal/<name>.html, made by
+       scripts/build-pages.js). This keeps the old ?slug= links working. -->
+  <script>
+  (function () {
+    var slug = new URLSearchParams(window.location.search).get('slug') || '';
+    var to = /^[a-z0-9][a-z0-9-]*$/.test(slug) ? '/journal/' + slug + '.html' : '/journal.html';
+    document.getElementById('canonical').href = 'https://goofieseyes.com' + to;
+    window.location.replace(to);
+  })();
+  </script>
 </head>
-<body class="gf-body">
-
-<main class="gf" id="top">
-
-  <nav class="gf-nav">
-    <a class="gf-wordmark" href="index.html">goofieseyes</a>
-    <div class="gf-nav-links gf-meta">
-      <a href="portfolios.html">The crate</a>
-      <a href="professional.html">Portfolio</a>
-      <a href="prints.html">Prints</a>
-      <a href="journal.html">Journal</a>
-      <a href="index.html#liner-notes">Liner notes</a>
-      <a class="gf-nav-work" href="work.html">Work with me</a>
-    </div>
-    <button class="gf-burger" type="button" aria-expanded="false" aria-label="Toggle navigation" aria-controls="gf-mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="gf-mobile-menu" id="gf-mobile-menu">
-    <a href="index.html">Home</a>
-    <a href="portfolios.html">The crate</a>
-    <a href="professional.html">Portfolio</a>
-    <a href="prints.html">Prints</a>
-    <a href="journal.html">Journal</a>
-    <a href="index.html#liner-notes">Liner notes</a>
-    <a class="gf-nav-work" href="work.html">Work with me</a>
-  </div>
-
-  <section class="gf-page">
-    <div class="gf-page-inner">
-      <article class="gf-post">
-        <a class="gf-back" href="journal.html">
-          <svg aria-hidden="true" viewBox="0 0 24 12" width="20" height="10" fill="none">
-            <path d="M24 6H2M7 1L2 6l5 5" stroke="currentColor" stroke-width="1"/>
-          </svg>
-          Back to the journal
-        </a>
-        <div id="post-content"></div>
-        <p class="gf-state" id="post-error" hidden>Entry not found.</p>
-      </article>
-    </div>
-  </section>
-
-  <footer class="gf-foot">
-    <div class="gf-foot-mark">goofieseyes</div>
-    <div class="gf-meta" style="text-align: right">
-      <div class="gf-foot-links">
-        <a href="index.html">Home</a>
-        <a href="portfolios.html">The crate</a>
-        <a href="professional.html">Portfolio</a>
-        <a href="prints.html">Prints</a>
-        <a href="journal.html">Journal</a>
-        <a href="privacy.html">Privacy</a>
-      </div>
-      <div>Photography and motion</div>
-      <div>All frames the photographer's own</div>
-    </div>
-  </footer>
-
-</main>
-
-<script>
-(function () {
-  'use strict';
-
-  var esc = function (s) { return window.gf.escape(s); };
-
-  /* Minimal block formatter: blank lines separate paragraphs, a leading > makes
-     a blockquote. Content is escaped first, so post bodies cannot inject markup. */
-  function bodyToHTML(text) {
-    return (text || '').split(/\n\n+/).map(function (block) {
-      block = block.trim();
-      if (!block) return '';
-      if (block.charAt(0) === '>') {
-        return '<blockquote>' + esc(block.replace(/^>\s?/gm, '').trim()) + '</blockquote>';
-      }
-      return '<p>' + esc(block).replace(/\n/g, '<br>') + '</p>';
-    }).join('');
-  }
-
-  function longDate(value) {
-    if (!value) return '';
-    return new Date(value + 'T00:00:00').toLocaleDateString('en-US', {
-      year: 'numeric', month: 'long', day: 'numeric'
-    });
-  }
-
-  function boot() {
-    var slug = new URLSearchParams(window.location.search).get('slug');
-    var content = document.getElementById('post-content');
-    var error = document.getElementById('post-error');
-
-    if (!slug) { error.hidden = false; return; }
-
-    fetch('/content/data/journal.json')
-      .then(function (res) {
-        if (!res.ok) throw new Error('journal.json ' + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        var post = (data.posts || []).find(function (p) { return p.slug === slug; });
-        if (!post) { error.hidden = false; return; }
-
-        document.title = post.title + ' | goofieseyes journal';
-        var first = String(post.body || '').split(/\n+/).filter(Boolean)[0] || '';
-        if (first) document.getElementById('description').content = first.slice(0, 155);
-        document.getElementById('canonical').href =
-          'https://goofieseyes.com/journal-post.html?slug=' + encodeURIComponent(post.slug);
-
-        var meta = esc(longDate(post.date));
-        if (post.tags && post.tags.length) meta += ' · ' + esc(post.tags.join(' · '));
-
-        var hero = post.coverImage
-          ? '<img src="/content/photos/' + esc(post.coverImage) + '" alt="' +
-            esc(post.title) + '" loading="lazy" decoding="async">'
-          : '';
-
-        content.innerHTML =
-          '<p class="gf-meta" style="color: var(--gf-ink-soft)">' + meta + '</p>' +
-          '<h1>' + esc(post.title) + '</h1>' +
-          hero +
-          '<div class="gf-post-body">' + bodyToHTML(post.body) + '</div>';
-      })
-      .catch(function (err) {
-        error.textContent = 'The entry could not be loaded.';
-        error.hidden = false;
-        console.error(err);
-      });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-})();
-</script>
-
+<body>
+  <p>This page has moved. <a href="/journal.html">Journal</a></p>
 </body>
 </html>

@@ -568,6 +568,15 @@ app.post('/api/publish', (req, res) => {
            'Covers changed in this publish may show the previous crop.');
     }
 
+    // ── pages ────────────────────────────────────────────────────────────────
+    // Every album, film and post has its own page, made from content/data. Unlike
+    // the crops, this one does stop a publish: the crate links to these pages, so
+    // a new album without one would be a dead link on the live site.
+    send('\n[publish] Running: node scripts/build-pages.js');
+    const pagesResult = run('node scripts/build-pages.js');
+    if (pagesResult.output) send(pagesResult.output);
+    if (pagesResult.code !== 0) throw new Error('The pages could not be built, so nothing was published.');
+
     // ── git add ──────────────────────────────────────────────────────────────
     send('\n[publish] Running: git add .');
     const addResult = run('git add .');

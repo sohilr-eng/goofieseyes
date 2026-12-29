@@ -1,0 +1,86 @@
+{
+  "_note": "The words on the three service pages. scripts/build-pages.js turns each entry into its own page.",
+  "services": [
+    {
+      "slug": "brand-films",
+      "name": "Brand films",
+      "title": "Brand film production in New Jersey and NYC | goofieseyes",
+      "description": "Brand films for businesses in New Jersey, New York and Trinidad and Tobago. I come up with the idea, write it, plan the day and direct it.",
+      "kicker": "Brand films in New Jersey and New York",
+      "headline": "One film that feels like your place.",
+      "lede": "I come up with the idea, write it, plan the day and direct it.",
+      "clip": "pick-brand",
+      "phoneFocus": "39%",
+      "filmsTitle": "Go on, watch one.",
+      "films": ["film-02", "film-04", "film-05"],
+      "getTitle": "What you get.",
+      "get": [
+        ["An idea", "It starts with your place, the people in it and why now. You don't need to have anything ready."],
+        ["A plan", "The script and the shoot day, worked out before a camera comes out."],
+        ["A shoot day", "One day, directed by me."],
+        ["A film", "60 to 90 seconds. Got something bigger in mind? Tell me on the call."]
+      ],
+      "questions": [
+        ["When do businesses make one?", "For an opening, an anniversary or a fresh start. Or because the place has changed and the phone clips haven't."],
+        ["What does a brand film cost?", "It depends on the film. We talk first, then I write down what we'd make, what you get and what it costs."],
+        ["Where do you film?", "New Jersey, New York, and Trinidad and Tobago."]
+      ],
+      "schema": "One film of 60 to 90 seconds, from the idea and script to the shoot and the finished cut."
+    },
+    {
+      "slug": "monthly-videos",
+      "name": "Monthly videos",
+      "title": "Monthly social media videos in New Jersey | goofieseyes",
+      "description": "Eight short videos a month from one shoot, planned and directed for businesses in New Jersey, New York and Trinidad and Tobago. Try one month first.",
+      "kicker": "Monthly videos for businesses in New Jersey and New York",
+      "headline": "One shoot. Eight videos.",
+      "lede": "I plan the month around your real schedule, then direct it all.",
+      "clip": "pick-kevin",
+      "phoneFocus": "78%",
+      "filmsTitle": "Kevin cuts hair. The videos are about Kevin.",
+      "filmsNote": "He jokes, he teaches, he explains every cut. I film that and build his videos around it.",
+      "feed": true,
+      "films": ["film-03"],
+      "getTitle": "What you get.",
+      "get": [
+        ["A plan for the month", "Built around what's already happening at your place."],
+        ["One shoot", "You keep the rest of your month."],
+        ["Eight short videos", "Upright, made for phones, and about you more than the thing you sell."],
+        ["A way to try it", "Do one month first. You don't have to commit."]
+      ],
+      "questions": [
+        ["I'm awkward on camera. Is that a problem?", "No. I'm there to direct you, so you won't be left talking to a lens on your own."],
+        ["What do monthly videos cost?", "We talk first, then I write down what we'd make, what you get and what it costs."],
+        ["Where do you film?", "New Jersey, New York, and Trinidad and Tobago."]
+      ],
+      "schema": "A monthly plan, one shoot and eight short videos."
+    },
+    {
+      "slug": "creative-direction",
+      "name": "Creative direction",
+      "title": "Creative direction for video in NJ and NYC | goofieseyes",
+      "description": "Already have someone who films? Get the ideas, scripts, shot lists and notes from a creative director in New Jersey and New York.",
+      "kicker": "Creative direction in New Jersey and New York",
+      "headline": "Your team films. I plan it.",
+      "lede": "Ideas, scripts and shot lists for the people already holding the camera.",
+      "clip": "pick-direction",
+      "phoneFocus": "50%",
+      "filmsTitle": "This one started as a feeling.",
+      "filmsNote": "Then came the script, the storyboard and the colours. Then the beach.",
+      "films": ["film-02"],
+      "getTitle": "What you get.",
+      "get": [
+        ["The plan", "What to make, and why anyone would watch it."],
+        ["Scripts and shot lists", "So your team knows what to film before they start."],
+        ["Coaching", "For whoever's on camera."],
+        ["Notes on the cuts", "I watch what your team makes and tell them what to change."]
+      ],
+      "questions": [
+        ["Who is this for?", "A business that already has someone who films, and wants better ideas for them to film."],
+        ["What if we don't have anyone who films?", "Then a brand film or monthly videos will suit you better. I direct those myself."],
+        ["What does creative direction cost?", "We talk first, then I write down what we'd do, what you get and what it costs."]
+      ],
+      "schema": "Plans, scripts, shot lists, coaching and notes for a team that films its own videos."
+    }
+  ]
+}

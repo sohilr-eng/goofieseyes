@@ -26,8 +26,8 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Portfolio — GoofiesEyes",
-    "description": "Commissioned film and photography by GoofiesEyes.",
+    "name": "Portfolio — goofieseyes",
+    "description": "Commissioned film and photography by goofieseyes.",
     "url": "https://goofieseyes.com/professional.html",
     "hasPart": []
   }
@@ -390,7 +390,7 @@
           '</figure>' +
           '<div class="gf-film-body">' +
             '<div class="gf-film-head">' +
-              '<h2>' + esc(p.title) + '</h2>' +
+              '<h2>' + (p.page ? '<a href="/films/' + esc(p.page) + '.html">' + esc(p.title) + '</a>' : esc(p.title)) + '</h2>' +
               '<span class="gf-film-tag">' + esc(tag) + '</span>' +
             '</div>' +
             (p.blurb ? '<p>' + esc(p.blurb) + '</p>' : '') +

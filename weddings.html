@@ -21,6 +21,44 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script defer src="/assets/site.js"></script>
   <script defer src="/assets/wedding/weddings.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://goofieseyes.com/weddings.html#service",
+        "name": "Wedding films and photographs",
+        "serviceType": "Wedding videography and photography",
+        "description": "Wedding films and photographs of the whole day, kept like home movies.",
+        "url": "https://goofieseyes.com/weddings.html",
+        "image": "https://goofieseyes.com/assets/wedding/hero.jpg",
+        "areaServed": [
+          { "@type": "State", "name": "New Jersey" },
+          { "@type": "State", "name": "New York" },
+          { "@type": "Country", "name": "Trinidad and Tobago" }
+        ],
+        "provider": { "@id": "https://goofieseyes.com/#business" }
+      },
+      {
+        "@type": "VideoObject",
+        "name": "A wedding film by goofieseyes",
+        "description": "Twenty-six seconds from a wedding day, kept like a home movie.",
+        "thumbnailUrl": "https://goofieseyes.com/assets/wedding/hero.jpg",
+        "contentUrl": "https://goofieseyes.com/assets/wedding/film.mp4",
+        "uploadDate": "2026-12-24",
+        "duration": "PT26S",
+        "creator": { "@id": "https://goofieseyes.com/#business" }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://goofieseyes.com/#business",
+        "name": "goofieseyes",
+        "url": "https://goofieseyes.com/"
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="gf-body">
 <main class="gf wd" id="top">

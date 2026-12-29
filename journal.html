@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Journal | GoofiesEyes</title>
-  <meta name="description" content="Notes from behind the camera — writing on photographs, places and process by GoofiesEyes." />
+  <title>Journal: notes from behind the camera | goofieseyes</title>
+  <meta name="description" content="Notes from behind the camera — writing on photographs, places and process by goofieseyes." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://goofieseyes.com/journal.html" />
 
-  <meta property="og:title" content="Journal | GoofiesEyes" />
+  <meta property="og:title" content="Journal | goofieseyes" />
   <meta property="og:description" content="Notes from behind the camera." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://goofieseyes.com/journal.html" />
-  <meta property="og:site_name" content="GoofiesEyes" />
+  <meta property="og:site_name" content="goofieseyes" />
   <meta property="og:image" content="https://goofieseyes.com/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A shelf of records, each one a GoofiesEyes photography collection" />
+  <meta property="og:image:alt" content="A shelf of records, each one a goofieseyes photography collection" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://goofieseyes.com/assets/og-image.jpg" />
 
@@ -25,6 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="/assets/built.css">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -72,8 +73,12 @@
         </p>
       </div>
 
-      <div id="journal-list"></div>
-      <p class="gf-state" id="journal-empty" hidden>No entries yet.</p>
+      <!-- build:posts -->
+<a class="gf-journal-card" href="/journal/curated-perspective.html">
+        <div class="gf-meta gx-soft">April 1, 2026<br>child</div>
+        <div><h2>Curated Perspective</h2><p>On the way back from Tobago on the ferry, I saw this child sitting and looking longingly out the window. She was very hyper the entire ride, but as soon as we started moving she became silently infatuated with the…</p></div>
+      </a>
+<!-- /build:posts -->
     </div>
   </section>
 
@@ -95,71 +100,6 @@
 
 </main>
 
-<script>
-(function () {
-  'use strict';
-
-  function longDate(value) {
-    if (!value) return '';
-    return new Date(value + 'T00:00:00').toLocaleDateString('en-US', {
-      year: 'numeric', month: 'long', day: 'numeric'
-    });
-  }
-
-  function boot() {
-    var list = document.getElementById('journal-list');
-    var empty = document.getElementById('journal-empty');
-    var esc = window.gf.escape;
-
-    fetch('/content/data/journal.json')
-      .then(function (res) {
-        if (!res.ok) throw new Error('journal.json ' + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        var published = (data.posts || []).filter(function (p) {
-          return p.status === 'published';
-        });
-
-        if (!published.length) {
-          empty.hidden = false;
-          return;
-        }
-
-        list.innerHTML = published.map(function (post) {
-          /* First non-empty paragraph as the excerpt, capped — same rule as
-             before the rebrand. */
-          var first = (post.body || '').split(/\n\n+/).find(function (p) { return p.trim(); }) || '';
-          var excerpt = first.length > 220 ? first.slice(0, 220).trimEnd() + '…' : first;
-
-          return '' +
-            '<a class="gf-journal-card" href="journal-post.html?slug=' +
-            encodeURIComponent(post.slug) + '">' +
-            '<div class="gf-meta" style="color: var(--gf-ink-soft)">' +
-            esc(longDate(post.date)) +
-            ((post.tags && post.tags.length) ? '<br>' + esc(post.tags[0]) : '') +
-            '</div>' +
-            '<div>' +
-            '<h2>' + esc(post.title) + '</h2>' +
-            '<p>' + esc(excerpt) + '</p>' +
-            '</div>' +
-            '</a>';
-        }).join('');
-      })
-      .catch(function (err) {
-        empty.textContent = 'The journal could not be loaded.';
-        empty.hidden = false;
-        console.error(err);
-      });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-})();
-</script>
 
 </body>
 </html>

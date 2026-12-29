@@ -138,7 +138,7 @@
     if (alt && !GF_RAW_FILENAME.test(alt)) return alt;
     var name = gfPrintName(print);
     return name.heading + (name.sub ? ', ' + name.sub : '') +
-      ' — fine art photograph by GoofiesEyes';
+      ' — fine art photograph by goofieseyes';
   }
 
   /**
@@ -176,7 +176,8 @@
           disc: coverFile ? '/content/discs/' + coverFile : null,
           frames: photos.length,
           photos: photos,
-          href: 'collection.html?slug=' + encodeURIComponent(p.slug)
+          /* Made by scripts/build-pages.js, which both publish routes run. */
+          href: '/photographs/' + encodeURIComponent(p.slug) + '.html'
         };
       });
   }
